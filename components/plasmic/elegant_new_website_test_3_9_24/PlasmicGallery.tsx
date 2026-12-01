@@ -1,6 +1,6 @@
-// @ts-nocheck
 /* eslint-disable */
 /* tslint:disable */
+// @ts-nocheck
 /* prettier-ignore-start */
 
 /** @jsxRuntime classic */
@@ -65,14 +65,60 @@ import { SliderWrapper } from "@plasmicpkgs/react-slick";
 import { sliderHelpers as SliderWrapper_Helpers } from "@plasmicpkgs/react-slick";
 import FollowUs from "../../FollowUs"; // plasmic-import: ewnk8ZUxnW_n/component
 import Footer from "../../Footer"; // plasmic-import: g5tc5CVcyBLV/component
-
-import { useScreenVariants as useScreenVariantsczuL3NBhJd9 } from "./PlasmicGlobalVariant__Screen"; // plasmic-import: CzuL3-nBhJd9/globalVariant
+import { _useGlobalVariants } from "../elegant_ink_website_3_9_24/plasmic"; // plasmic-import: 9XM4zeTVVyXosWSTzSvkg2/projectModule
+import { _useStyleTokens } from "../elegant_ink_website_3_9_24/PlasmicStyleTokensProvider"; // plasmic-import: 9XM4zeTVVyXosWSTzSvkg2/styleTokensProvider
 
 import "@plasmicapp/react-web/lib/plasmic.css";
 
-import plasmic_antd_5_hostless_css from "../antd_5_hostless/plasmic.module.css"; // plasmic-import: ohDidvG9XsCeFumugENU3J/projectcss
-import projectcss from "./plasmic.module.css"; // plasmic-import: 9XM4zeTVVyXosWSTzSvkg2/projectcss
 import sty from "./PlasmicGallery.module.css"; // plasmic-import: DrJSA5OOVl9F/css
+
+const emptyProxy: any = new Proxy(() => "", {
+  get(_, prop) {
+    return prop === Symbol.toPrimitive ? () => "" : emptyProxy;
+  }
+});
+
+function wrapQueriesWithLoadingProxy($q: any): any {
+  return new Proxy($q, {
+    get(target, queryName) {
+      const query = target[queryName];
+      return !query || query.isLoading || !query.data ? emptyProxy : query;
+    }
+  });
+}
+
+export type PageCtx = {
+  pageRoute: string;
+  pagePath: string;
+  params: Record<string, string | string[] | undefined>;
+  query: Record<string, string | string[] | undefined>;
+};
+
+export function generateDynamicMetadata($q: any, $ctx: PageCtx) {
+  return {
+    title: "Elegant Ink - Gallery",
+    description:
+      "At Elegant Ink, we are dedicated to providing high-quality permanent makeup services that enhance your natural beauty and boost your confidence.",
+    openGraph: {
+      title: "Elegant Ink - Gallery",
+      description:
+        "At Elegant Ink, we are dedicated to providing high-quality permanent makeup services that enhance your natural beauty and boost your confidence.",
+      images: [
+        "https://site-assets.plasmic.app/f5460de3c47373fc7c1b77c39e4e4905.png"
+      ]
+    },
+    twitter: {
+      card: "summary_large_image" as const,
+      title: "Elegant Ink - Gallery",
+      description:
+        "At Elegant Ink, we are dedicated to providing high-quality permanent makeup services that enhance your natural beauty and boost your confidence.",
+      images: [
+        "https://site-assets.plasmic.app/f5460de3c47373fc7c1b77c39e4e4905.png"
+      ]
+    },
+    alternates: { canonical: "https://elegantink.au/" }
+  };
+}
 
 createPlasmicElementProxy;
 
@@ -133,6 +179,7 @@ function PlasmicGallery__RenderFunc(props: {
   };
 
   const __nextRouter = useNextRouter();
+
   const $ctx = useDataEnv?.() || {};
   const refsRef = React.useRef({});
   const $refs = refsRef.current;
@@ -143,7 +190,7 @@ function PlasmicGallery__RenderFunc(props: {
         path: "sliderCarousel.currentSlide",
         type: "private",
         variableType: "number",
-        initFunc: ({ $props, $state, $queries, $ctx }) => 0,
+        initFunc: ({ $props, $state, $queries, $q, $ctx }) => 0,
 
         refName: "sliderCarousel",
         onMutate: generateOnMutateForSpec("currentSlide", SliderWrapper_Helpers)
@@ -152,63 +199,66 @@ function PlasmicGallery__RenderFunc(props: {
         path: "floatingMenu.plasmicAntd5SingleCollapseOpen",
         type: "private",
         variableType: "boolean",
-        initFunc: ({ $props, $state, $queries, $ctx }) => undefined
+        initFunc: ({ $props, $state, $queries, $q, $ctx }) => undefined
       }
     ],
     [$props, $ctx, $refs]
   );
+
+  const globalVariants = _useGlobalVariants();
+
   const $state = useDollarState(stateSpecs, {
     $props,
     $ctx,
     $queries: {},
+    $q: {},
     $refs
   });
 
-  const globalVariants = ensureGlobalVariants({
-    screen: useScreenVariantsczuL3NBhJd9()
-  });
+  const pageMetadata = generateDynamicMetadata(
+    wrapQueriesWithLoadingProxy({}),
+    $ctx as PageCtx
+  );
+
+  const styleTokensClassNames = _useStyleTokens();
 
   return (
     <React.Fragment>
       <Head>
         <meta name="twitter:card" content="summary_large_image" />
-        <title key="title">{PlasmicGallery.pageMetadata.title}</title>
-        <meta
-          key="og:title"
-          property="og:title"
-          content={PlasmicGallery.pageMetadata.title}
-        />
+        <title key="title">{pageMetadata.title}</title>
+        <meta key="og:title" property="og:title" content={pageMetadata.title} />
         <meta
           key="twitter:title"
-          name="twitter:title"
-          content={PlasmicGallery.pageMetadata.title}
+          property="twitter:title"
+          content={pageMetadata.title}
         />
         <meta
           key="description"
-          name="description"
-          content={PlasmicGallery.pageMetadata.description}
+          property="description"
+          content={pageMetadata.description}
         />
         <meta
           key="og:description"
           property="og:description"
-          content={PlasmicGallery.pageMetadata.description}
+          content={pageMetadata.description}
         />
         <meta
           key="twitter:description"
-          name="twitter:description"
-          content={PlasmicGallery.pageMetadata.description}
+          property="twitter:description"
+          content={pageMetadata.description}
         />
         <meta
           key="og:image"
           property="og:image"
-          content={PlasmicGallery.pageMetadata.ogImageSrc}
+          content={pageMetadata.ogImageSrc}
         />
         <meta
           key="twitter:image"
-          name="twitter:image"
-          content={PlasmicGallery.pageMetadata.ogImageSrc}
+          property="twitter:image"
+          content={pageMetadata.ogImageSrc}
         />
-        <link rel="canonical" href={PlasmicGallery.pageMetadata.canonical} />
+        <link rel="canonical" href={pageMetadata.alternates?.canonical} />
       </Head>
 
       <style>{`
@@ -217,19 +267,18 @@ function PlasmicGallery__RenderFunc(props: {
         }
       `}</style>
 
-      <div className={projectcss.plasmic_page_wrapper}>
+      <div className={"plasmic_page_wrapper"}>
         <div
           data-plasmic-name={"gallery"}
           data-plasmic-override={overrides.gallery}
           data-plasmic-root={true}
           data-plasmic-for-node={forNode}
           className={classNames(
-            projectcss.all,
-            projectcss.root_reset,
-            projectcss.plasmic_default_styles,
-            projectcss.plasmic_mixins,
-            projectcss.plasmic_tokens,
-            plasmic_antd_5_hostless_css.plasmic_tokens,
+            "all",
+            "root_reset_9XM4zeTVVyXosWSTzSvkg2",
+            "plasmic_default_styles",
+            "plasmic_mixins",
+            styleTokensClassNames,
             sty.gallery
           )}
         >
@@ -264,21 +313,24 @@ function PlasmicGallery__RenderFunc(props: {
           <section
             data-plasmic-name={"hero"}
             data-plasmic-override={overrides.hero}
-            className={classNames(projectcss.all, sty.hero)}
+            className={classNames("all", sty.hero)}
           >
-            <div className={classNames(projectcss.all, sty.freeBox__qmJpo)}>
-              <div className={classNames(projectcss.all, sty.freeBox__uXswi)}>
+            <div className={classNames("all", sty.freeBox__qmJpo)}>
+              <div className={classNames("all", sty.freeBox__uXswi)}>
                 <h1
                   className={classNames(
-                    projectcss.all,
-                    projectcss.h1,
-                    projectcss.__wab_text,
+                    "all",
+                    "h1",
+                    "h1__9XM4z",
+                    "__wab_text",
                     sty.h1__rIvPr
                   )}
                 >
                   <React.Fragment>
                     <span
-                      className={"plasmic_default__all plasmic_default__span"}
+                      className={
+                        "plasmic_default__all plasmic_default__span plasmic_default__span__9XM4z"
+                      }
                       style={{ color: "#F2F2F2" }}
                     >
                       {"Gallery"}
@@ -286,36 +338,35 @@ function PlasmicGallery__RenderFunc(props: {
                   </React.Fragment>
                 </h1>
                 <div
-                  className={classNames(
-                    projectcss.all,
-                    projectcss.__wab_text,
-                    sty.text__jAFe
-                  )}
+                  className={classNames("all", "__wab_text", sty.text__jAFe)}
                 >
                   {"See the magic of Elegant Ink before and after photos"}
                 </div>
               </div>
-              <div className={classNames(projectcss.all, sty.freeBox__gDwTr)} />
+              <div className={classNames("all", sty.freeBox__gDwTr)} />
             </div>
           </section>
           <section
             data-plasmic-name={"mobileHero"}
             data-plasmic-override={overrides.mobileHero}
-            className={classNames(projectcss.all, sty.mobileHero)}
+            className={classNames("all", sty.mobileHero)}
           >
-            <div className={classNames(projectcss.all, sty.freeBox__nAzHj)}>
-              <div className={classNames(projectcss.all, sty.freeBox__dVJaU)}>
+            <div className={classNames("all", sty.freeBox__nAzHj)}>
+              <div className={classNames("all", sty.freeBox__dVJaU)}>
                 <h1
                   className={classNames(
-                    projectcss.all,
-                    projectcss.h1,
-                    projectcss.__wab_text,
+                    "all",
+                    "h1",
+                    "h1__9XM4z",
+                    "__wab_text",
                     sty.h1__x36XU
                   )}
                 >
                   <React.Fragment>
                     <span
-                      className={"plasmic_default__all plasmic_default__span"}
+                      className={
+                        "plasmic_default__all plasmic_default__span plasmic_default__span__9XM4z"
+                      }
                       style={{ color: "#F2F2F2" }}
                     >
                       {"Gallery"}
@@ -323,11 +374,7 @@ function PlasmicGallery__RenderFunc(props: {
                   </React.Fragment>
                 </h1>
                 <div
-                  className={classNames(
-                    projectcss.all,
-                    projectcss.__wab_text,
-                    sty.text__m9H2
-                  )}
+                  className={classNames("all", "__wab_text", sty.text__m9H2)}
                 >
                   {"See the magic of Elegant Ink before and after photos"}
                 </div>
@@ -337,7 +384,7 @@ function PlasmicGallery__RenderFunc(props: {
           <section
             data-plasmic-name={"section"}
             data-plasmic-override={overrides.section}
-            className={classNames(projectcss.all, sty.section)}
+            className={classNames("all", sty.section)}
             loading={"Lazy"}
           >
             {(() => {
@@ -387,9 +434,7 @@ function PlasmicGallery__RenderFunc(props: {
                   data-plasmic-override={overrides.sliderCarousel}
                   {...child$Props}
                 >
-                  <div
-                    className={classNames(projectcss.all, sty.freeBox__acwZt)}
-                  >
+                  <div className={classNames("all", sty.freeBox__acwZt)}>
                     <PlasmicImg__
                       alt={
                         "A woman smiling before she receives her eyebrow tattoo."
@@ -410,9 +455,7 @@ function PlasmicGallery__RenderFunc(props: {
                       title={"Excited for her new perfect eyebrows."}
                     />
                   </div>
-                  <div
-                    className={classNames(projectcss.all, sty.freeBox___71ClJ)}
-                  >
+                  <div className={classNames("all", sty.freeBox___71ClJ)}>
                     <PlasmicImg__
                       alt={
                         "The owner and a woman smiling and giving a thumbs up while wearing numbing cream on her eyebrows before she receives her permanent eyebrow makeup, highlighting the use of top-quality products for customer safety."
@@ -435,9 +478,7 @@ function PlasmicGallery__RenderFunc(props: {
                       }
                     />
                   </div>
-                  <div
-                    className={classNames(projectcss.all, sty.freeBox__syyd9)}
-                  >
+                  <div className={classNames("all", sty.freeBox__syyd9)}>
                     <PlasmicImg__
                       alt={
                         "A closeup image of a woman with guidelines for the tattoo drawn on her eyebrows."
@@ -458,9 +499,7 @@ function PlasmicGallery__RenderFunc(props: {
                       title={"Preparing for precise eyebrow tattooing."}
                     />
                   </div>
-                  <div
-                    className={classNames(projectcss.all, sty.freeBox__iURo5)}
-                  >
+                  <div className={classNames("all", sty.freeBox__iURo5)}>
                     <PlasmicImg__
                       alt={
                         "A closeup image of a woman showing the finished product of her new permanent eyebrow tattoos."
@@ -481,9 +520,7 @@ function PlasmicGallery__RenderFunc(props: {
                       title={"After image of another happy eyebrow client."}
                     />
                   </div>
-                  <div
-                    className={classNames(projectcss.all, sty.freeBox__nu9W5)}
-                  >
+                  <div className={classNames("all", sty.freeBox__nu9W5)}>
                     <PlasmicImg__
                       alt={
                         "A closeup image of a smiling woman very happy with her eyebrow tattoos."
@@ -506,9 +543,7 @@ function PlasmicGallery__RenderFunc(props: {
                       }
                     />
                   </div>
-                  <div
-                    className={classNames(projectcss.all, sty.freeBox__pHbv)}
-                  >
+                  <div className={classNames("all", sty.freeBox__pHbv)}>
                     <PlasmicImg__
                       alt={
                         "Close-up before shot of eyebrows, showing their natural state before cosmetic tattooing."
@@ -529,9 +564,7 @@ function PlasmicGallery__RenderFunc(props: {
                       title={"Before shot: Eyebrows in their natural state."}
                     />
                   </div>
-                  <div
-                    className={classNames(projectcss.all, sty.freeBox__sUZzv)}
-                  >
+                  <div className={classNames("all", sty.freeBox__sUZzv)}>
                     <PlasmicImg__
                       alt={
                         "Close-up after shot of eyebrows, showcasing the results of the cosmetic tattooing procedure."
@@ -554,9 +587,7 @@ function PlasmicGallery__RenderFunc(props: {
                       }
                     />
                   </div>
-                  <div
-                    className={classNames(projectcss.all, sty.freeBox__pzUKv)}
-                  >
+                  <div className={classNames("all", sty.freeBox__pzUKv)}>
                     <PlasmicImg__
                       alt={
                         "Before image showcasing the transformation from thin natural eyebrows."
@@ -579,9 +610,7 @@ function PlasmicGallery__RenderFunc(props: {
                       }
                     />
                   </div>
-                  <div
-                    className={classNames(projectcss.all, sty.freeBox__c8Rwf)}
-                  >
+                  <div className={classNames("all", sty.freeBox__c8Rwf)}>
                     <PlasmicImg__
                       alt={
                         "Cosmetic tattoo artist meticulously preparing the area with precise guidelines."
@@ -604,9 +633,7 @@ function PlasmicGallery__RenderFunc(props: {
                       }
                     />
                   </div>
-                  <div
-                    className={classNames(projectcss.all, sty.freeBox__oHc4O)}
-                  >
+                  <div className={classNames("all", sty.freeBox__oHc4O)}>
                     <PlasmicImg__
                       alt={
                         "After images showcasing the transformation to beautifully enhanced cosmetic tattoos. What a change!"
@@ -629,9 +656,7 @@ function PlasmicGallery__RenderFunc(props: {
                       }
                     />
                   </div>
-                  <div
-                    className={classNames(projectcss.all, sty.freeBox__ocjSm)}
-                  >
+                  <div className={classNames("all", sty.freeBox__ocjSm)}>
                     <PlasmicImg__
                       alt={
                         "Close-up before shot of lips, showing their natural state before cosmetic tattooing."
@@ -652,9 +677,7 @@ function PlasmicGallery__RenderFunc(props: {
                       title={"Before shot: Lips in their natural state."}
                     />
                   </div>
-                  <div
-                    className={classNames(projectcss.all, sty.freeBox__gt8Rk)}
-                  >
+                  <div className={classNames("all", sty.freeBox__gt8Rk)}>
                     <PlasmicImg__
                       alt={
                         "Close-up after shot of lips, showcasing the results of the cosmetic tattooing procedure."
@@ -677,9 +700,7 @@ function PlasmicGallery__RenderFunc(props: {
                       }
                     />
                   </div>
-                  <div
-                    className={classNames(projectcss.all, sty.freeBox___4PeC)}
-                  >
+                  <div className={classNames("all", sty.freeBox___4PeC)}>
                     <PlasmicImg__
                       alt={
                         "Comparison of unkempt natural eyebrows and the polished look achieved with cosmetic tattooing."
@@ -702,9 +723,7 @@ function PlasmicGallery__RenderFunc(props: {
                       }
                     />
                   </div>
-                  <div
-                    className={classNames(projectcss.all, sty.freeBox__h05OQ)}
-                  >
+                  <div className={classNames("all", sty.freeBox__h05OQ)}>
                     <PlasmicImg__
                       alt={
                         "The after image to compare the unkempt natural eyebrows and the polished look achieved with cosmetic tattooing."
@@ -795,7 +814,9 @@ type NodeComponentProps<T extends NodeNameType> =
     variants?: PlasmicGallery__VariantsArgs;
     args?: PlasmicGallery__ArgsType;
     overrides?: NodeOverridesType<T>;
-  } & Omit<PlasmicGallery__VariantsArgs, ReservedPropsType> & // Specify variants directly as props
+  } &
+    // Specify variants directly as props
+    Omit<PlasmicGallery__VariantsArgs, ReservedPropsType> &
     // Specify args directly as props
     Omit<PlasmicGallery__ArgsType, ReservedPropsType> &
     // Specify overrides for each element directly as props
@@ -857,15 +878,12 @@ export const PlasmicGallery = Object.assign(
     internalVariantProps: PlasmicGallery__VariantProps,
     internalArgProps: PlasmicGallery__ArgProps,
 
-    // Page metadata
-    pageMetadata: {
-      title: "Elegant Ink - Gallery",
-      description:
-        "At Elegant Ink, we are dedicated to providing high-quality permanent makeup services that enhance your natural beauty and boost your confidence.",
-      ogImageSrc:
-        "https://site-assets.plasmic.app/f5460de3c47373fc7c1b77c39e4e4905.png",
-      canonical: "https://elegantink.au/"
-    }
+    pageMetadata: generateDynamicMetadata(wrapQueriesWithLoadingProxy({}), {
+      pageRoute: "/gallery",
+      pagePath: "/gallery",
+      params: {},
+      query: {}
+    })
   }
 );
 

@@ -1,6 +1,6 @@
-// @ts-nocheck
 /* eslint-disable */
 /* tslint:disable */
+// @ts-nocheck
 /* prettier-ignore-start */
 
 /** @jsxRuntime classic */
@@ -66,17 +66,63 @@ import { Reveal } from "@plasmicpkgs/react-awesome-reveal";
 import Service from "../../Service"; // plasmic-import: r0i5iKZJoiOv/component
 import FollowUs from "../../FollowUs"; // plasmic-import: ewnk8ZUxnW_n/component
 import Footer from "../../Footer"; // plasmic-import: g5tc5CVcyBLV/component
-
-import { useScreenVariants as useScreenVariantsczuL3NBhJd9 } from "./PlasmicGlobalVariant__Screen"; // plasmic-import: CzuL3-nBhJd9/globalVariant
+import { _useGlobalVariants } from "../elegant_ink_website_3_9_24/plasmic"; // plasmic-import: 9XM4zeTVVyXosWSTzSvkg2/projectModule
+import { _useStyleTokens } from "../elegant_ink_website_3_9_24/PlasmicStyleTokensProvider"; // plasmic-import: 9XM4zeTVVyXosWSTzSvkg2/styleTokensProvider
 
 import "@plasmicapp/react-web/lib/plasmic.css";
 
-import plasmic_antd_5_hostless_css from "../antd_5_hostless/plasmic.module.css"; // plasmic-import: ohDidvG9XsCeFumugENU3J/projectcss
-import projectcss from "./plasmic.module.css"; // plasmic-import: 9XM4zeTVVyXosWSTzSvkg2/projectcss
 import sty from "./PlasmicServices.module.css"; // plasmic-import: 64vYeBp6_ssu/css
 
 import LipsOfFemaleSexyMouthSvgrepoComSvgIcon from "./icons/PlasmicIcon__LipsOfFemaleSexyMouthSvgrepoComSvg"; // plasmic-import: 4wan28XXn4vG/icon
 import EyebrowSvgrepoComSvgIcon from "./icons/PlasmicIcon__EyebrowSvgrepoComSvg"; // plasmic-import: gTtU8L3eEdOF/icon
+
+const emptyProxy: any = new Proxy(() => "", {
+  get(_, prop) {
+    return prop === Symbol.toPrimitive ? () => "" : emptyProxy;
+  }
+});
+
+function wrapQueriesWithLoadingProxy($q: any): any {
+  return new Proxy($q, {
+    get(target, queryName) {
+      const query = target[queryName];
+      return !query || query.isLoading || !query.data ? emptyProxy : query;
+    }
+  });
+}
+
+export type PageCtx = {
+  pageRoute: string;
+  pagePath: string;
+  params: Record<string, string | string[] | undefined>;
+  query: Record<string, string | string[] | undefined>;
+};
+
+export function generateDynamicMetadata($q: any, $ctx: PageCtx) {
+  return {
+    title: "Elegant Ink - Services",
+    description:
+      "At Elegant Ink, we are dedicated to providing high-quality permanent makeup services that enhance your natural beauty and boost your confidence.",
+    openGraph: {
+      title: "Elegant Ink - Services",
+      description:
+        "At Elegant Ink, we are dedicated to providing high-quality permanent makeup services that enhance your natural beauty and boost your confidence.",
+      images: [
+        "https://site-assets.plasmic.app/f5460de3c47373fc7c1b77c39e4e4905.png"
+      ]
+    },
+    twitter: {
+      card: "summary_large_image" as const,
+      title: "Elegant Ink - Services",
+      description:
+        "At Elegant Ink, we are dedicated to providing high-quality permanent makeup services that enhance your natural beauty and boost your confidence.",
+      images: [
+        "https://site-assets.plasmic.app/f5460de3c47373fc7c1b77c39e4e4905.png"
+      ]
+    },
+    alternates: { canonical: "https://elegantink.au/" }
+  };
+}
 
 createPlasmicElementProxy;
 
@@ -140,6 +186,7 @@ function PlasmicServices__RenderFunc(props: {
   };
 
   const __nextRouter = useNextRouter();
+
   const $ctx = useDataEnv?.() || {};
   const refsRef = React.useRef({});
   const $refs = refsRef.current;
@@ -150,63 +197,66 @@ function PlasmicServices__RenderFunc(props: {
         path: "floatingMenu.plasmicAntd5SingleCollapseOpen",
         type: "private",
         variableType: "boolean",
-        initFunc: ({ $props, $state, $queries, $ctx }) => undefined
+        initFunc: ({ $props, $state, $queries, $q, $ctx }) => undefined
       }
     ],
     [$props, $ctx, $refs]
   );
+
+  const globalVariants = _useGlobalVariants();
+
   const $state = useDollarState(stateSpecs, {
     $props,
     $ctx,
     $queries: {},
+    $q: {},
     $refs
   });
 
-  const globalVariants = ensureGlobalVariants({
-    screen: useScreenVariantsczuL3NBhJd9()
-  });
+  const pageMetadata = generateDynamicMetadata(
+    wrapQueriesWithLoadingProxy({}),
+    $ctx as PageCtx
+  );
+
+  const styleTokensClassNames = _useStyleTokens();
 
   return (
     <React.Fragment>
       <Head>
         <meta name="twitter:card" content="summary_large_image" />
-        <title key="title">{PlasmicServices.pageMetadata.title}</title>
-        <meta
-          key="og:title"
-          property="og:title"
-          content={PlasmicServices.pageMetadata.title}
-        />
+        <title key="title">{pageMetadata.title}</title>
+        <meta key="og:title" property="og:title" content={pageMetadata.title} />
         <meta
           key="twitter:title"
-          name="twitter:title"
-          content={PlasmicServices.pageMetadata.title}
+          property="twitter:title"
+          content={pageMetadata.title}
         />
         <meta
           key="description"
-          name="description"
-          content={PlasmicServices.pageMetadata.description}
+          property="description"
+          content={pageMetadata.description}
         />
         <meta
           key="og:description"
           property="og:description"
-          content={PlasmicServices.pageMetadata.description}
+          content={pageMetadata.description}
         />
         <meta
           key="twitter:description"
-          name="twitter:description"
-          content={PlasmicServices.pageMetadata.description}
+          property="twitter:description"
+          content={pageMetadata.description}
         />
         <meta
           key="og:image"
           property="og:image"
-          content={PlasmicServices.pageMetadata.ogImageSrc}
+          content={pageMetadata.ogImageSrc}
         />
         <meta
           key="twitter:image"
-          name="twitter:image"
-          content={PlasmicServices.pageMetadata.ogImageSrc}
+          property="twitter:image"
+          content={pageMetadata.ogImageSrc}
         />
-        <link rel="canonical" href={PlasmicServices.pageMetadata.canonical} />
+        <link rel="canonical" href={pageMetadata.alternates?.canonical} />
       </Head>
 
       <style>{`
@@ -215,19 +265,18 @@ function PlasmicServices__RenderFunc(props: {
         }
       `}</style>
 
-      <div className={projectcss.plasmic_page_wrapper}>
+      <div className={"plasmic_page_wrapper"}>
         <div
           data-plasmic-name={"services"}
           data-plasmic-override={overrides.services}
           data-plasmic-root={true}
           data-plasmic-for-node={forNode}
           className={classNames(
-            projectcss.all,
-            projectcss.root_reset,
-            projectcss.plasmic_default_styles,
-            projectcss.plasmic_mixins,
-            projectcss.plasmic_tokens,
-            plasmic_antd_5_hostless_css.plasmic_tokens,
+            "all",
+            "root_reset_9XM4zeTVVyXosWSTzSvkg2",
+            "plasmic_default_styles",
+            "plasmic_mixins",
+            styleTokensClassNames,
             sty.services
           )}
         >
@@ -262,21 +311,24 @@ function PlasmicServices__RenderFunc(props: {
           <section
             data-plasmic-name={"hero"}
             data-plasmic-override={overrides.hero}
-            className={classNames(projectcss.all, sty.hero)}
+            className={classNames("all", sty.hero)}
           >
-            <div className={classNames(projectcss.all, sty.freeBox___7NnEo)}>
-              <div className={classNames(projectcss.all, sty.freeBox__vsbM)}>
+            <div className={classNames("all", sty.freeBox___7NnEo)}>
+              <div className={classNames("all", sty.freeBox__vsbM)}>
                 <h1
                   className={classNames(
-                    projectcss.all,
-                    projectcss.h1,
-                    projectcss.__wab_text,
+                    "all",
+                    "h1",
+                    "h1__9XM4z",
+                    "__wab_text",
                     sty.h1__vgaqk
                   )}
                 >
                   <React.Fragment>
                     <span
-                      className={"plasmic_default__all plasmic_default__span"}
+                      className={
+                        "plasmic_default__all plasmic_default__span plasmic_default__span__9XM4z"
+                      }
                       style={{ color: "#F2F2F2" }}
                     >
                       {"Services"}
@@ -285,14 +337,16 @@ function PlasmicServices__RenderFunc(props: {
                 </h1>
                 <PlasmicLink__
                   className={classNames(
-                    projectcss.all,
-                    projectcss.a,
+                    "all",
+                    "a",
+                    "a__9XM4z",
                     sty.link__o6VId
                   )}
                   component={Link}
                   href={
                     "https://book.squareup.com/appointments/r9klmrgg5nbbgr/location/LF79VDDS92H58/services"
                   }
+                  legacyBehavior={false}
                   platform={"nextjs"}
                   target={"_blank"}
                   title={"Book now"}
@@ -305,8 +359,8 @@ function PlasmicServices__RenderFunc(props: {
                   >
                     <div
                       className={classNames(
-                        projectcss.all,
-                        projectcss.__wab_text,
+                        "all",
+                        "__wab_text",
                         sty.text__q77Wr
                       )}
                     >
@@ -315,27 +369,30 @@ function PlasmicServices__RenderFunc(props: {
                   </Button>
                 </PlasmicLink__>
               </div>
-              <div className={classNames(projectcss.all, sty.freeBox__pYq0)} />
+              <div className={classNames("all", sty.freeBox__pYq0)} />
             </div>
           </section>
           <section
             data-plasmic-name={"mobileHero"}
             data-plasmic-override={overrides.mobileHero}
-            className={classNames(projectcss.all, sty.mobileHero)}
+            className={classNames("all", sty.mobileHero)}
           >
-            <div className={classNames(projectcss.all, sty.freeBox__uQDi)}>
-              <div className={classNames(projectcss.all, sty.freeBox__nIb)}>
+            <div className={classNames("all", sty.freeBox__uQDi)}>
+              <div className={classNames("all", sty.freeBox__nIb)}>
                 <h1
                   className={classNames(
-                    projectcss.all,
-                    projectcss.h1,
-                    projectcss.__wab_text,
+                    "all",
+                    "h1",
+                    "h1__9XM4z",
+                    "__wab_text",
                     sty.h1__tIRnJ
                   )}
                 >
                   <React.Fragment>
                     <span
-                      className={"plasmic_default__all plasmic_default__span"}
+                      className={
+                        "plasmic_default__all plasmic_default__span plasmic_default__span__9XM4z"
+                      }
                       style={{ color: "#F2F2F2" }}
                     >
                       {"Services"}
@@ -343,15 +400,12 @@ function PlasmicServices__RenderFunc(props: {
                   </React.Fragment>
                 </h1>
                 <PlasmicLink__
-                  className={classNames(
-                    projectcss.all,
-                    projectcss.a,
-                    sty.link__ynY6
-                  )}
+                  className={classNames("all", "a", "a__9XM4z", sty.link__ynY6)}
                   component={Link}
                   href={
                     "https://book.squareup.com/appointments/r9klmrgg5nbbgr/location/LF79VDDS92H58/services"
                   }
+                  legacyBehavior={false}
                   platform={"nextjs"}
                   target={"_blank"}
                 >
@@ -362,8 +416,8 @@ function PlasmicServices__RenderFunc(props: {
                   >
                     <div
                       className={classNames(
-                        projectcss.all,
-                        projectcss.__wab_text,
+                        "all",
+                        "__wab_text",
                         sty.text__jFgWk
                       )}
                     >
@@ -377,140 +431,32 @@ function PlasmicServices__RenderFunc(props: {
           <section
             data-plasmic-name={"lips"}
             data-plasmic-override={overrides.lips}
-            className={classNames(projectcss.all, sty.lips)}
+            className={classNames("all", sty.lips)}
           >
             <Reveal
               className={classNames("__wab_instance", sty.reveal___8PtDg)}
               duration={1500}
               triggerOnce={true}
             >
-              <div className={classNames(projectcss.all, sty.freeBox__nfDsu)}>
+              <div className={classNames("all", sty.freeBox__nfDsu)}>
                 <h2
                   className={classNames(
-                    projectcss.all,
-                    projectcss.h2,
-                    projectcss.__wab_text,
+                    "all",
+                    "h2",
+                    "h2__9XM4z",
+                    "__wab_text",
                     sty.h2__wJ08N
                   )}
                 >
                   {"Lips"}
                 </h2>
                 <LipsOfFemaleSexyMouthSvgrepoComSvgIcon
-                  className={classNames(projectcss.all, sty.svg__xglfq)}
+                  className={classNames("all", sty.svg__xglfq)}
                   role={"img"}
                 />
               </div>
-              <Stack__
-                as={"div"}
-                hasGap={true}
-                className={classNames(projectcss.all, sty.columns___1KUpY)}
-              >
-                <div className={classNames(projectcss.all, sty.column__vUakM)}>
-                  <Service
-                    className={classNames("__wab_instance", sty.service__hToQs)}
-                    slot={"$270 | 3 hrs"}
-                    slot2={
-                      "Enhance your brows with our Ombre Microshading service. Our skilled makeup artists will create a natural, gradient effect for a flawless and long-lasting look."
-                    }
-                  >
-                    {"Ombre microshading"}
-                  </Service>
-                </div>
-                <div className={classNames(projectcss.all, sty.column__w5Ydz)}>
-                  <Service
-                    className={classNames("__wab_instance", sty.service__tZv2M)}
-                    slot={"$260 | 3 hrs"}
-                    slot2={
-                      "Achieve natural-looking, flawless eyebrows with our Nano Machine Hairstrokes. Precision technology creates hair-like strokes for perfect, long-lasting results in permanent makeup."
-                    }
-                  >
-                    {"Nano machine strokes"}
-                  </Service>
-                </div>
-                <div className={classNames(projectcss.all, sty.column___120Va)}>
-                  <Service
-                    className={classNames(
-                      "__wab_instance",
-                      sty.service___32E1C
-                    )}
-                    slot={"$320 | 3 hrs"}
-                    slot2={
-                      "Experience the perfect blend of ombre shading and natural-looking nano strokes with our Combination Ombre and Nano Strokes service. Achieve flawless brows at our professional permanent makeup studio."
-                    }
-                  >
-                    {"Combination brows"}
-                  </Service>
-                </div>
-                <div className={classNames(projectcss.all, sty.column__km2L)}>
-                  <Service
-                    className={classNames("__wab_instance", sty.service__akeUh)}
-                    slot={"$120 | 2 hrs"}
-                    slot2={
-                      "Our 6-12 week touch up service ensures your makeup remains flawless and fresh for weeks on end. Trust our professional makeup artists to enhance your beauty effortlessly."
-                    }
-                  >
-                    {"6-12 week touch up"}
-                  </Service>
-                </div>
-                <div className={classNames(projectcss.all, sty.column__tnkC)}>
-                  <Service
-                    className={classNames(
-                      "__wab_instance",
-                      sty.service___1XUqE
-                    )}
-                    slot={"$170 | 2 hrs"}
-                    slot2={
-                      <div
-                        className={classNames(
-                          projectcss.all,
-                          projectcss.__wab_text,
-                          sty.text__mcs3O
-                        )}
-                      >
-                        {
-                          "Enhance your natural beauty with our Yearly Colour Boost service. Our team of professional makeup artists will refresh your look and keep you glowing all year round."
-                        }
-                      </div>
-                    }
-                  >
-                    {"Yearly colour boost"}
-                  </Service>
-                </div>
-              </Stack__>
-            </Reveal>
-          </section>
-          <section
-            data-plasmic-name={"brows"}
-            data-plasmic-override={overrides.brows}
-            className={classNames(projectcss.all, sty.brows)}
-          >
-            <Reveal
-              className={classNames("__wab_instance", sty.reveal__s6J67)}
-              duration={1500}
-              triggerOnce={true}
-            >
-              <div className={classNames(projectcss.all, sty.freeBox__tkwh3)}>
-                <h2
-                  className={classNames(
-                    projectcss.all,
-                    projectcss.h2,
-                    projectcss.__wab_text,
-                    sty.h2__mKhsD
-                  )}
-                >
-                  {"Brows"}
-                </h2>
-                <EyebrowSvgrepoComSvgIcon
-                  className={classNames(projectcss.all, sty.svg__ayQer)}
-                  role={"img"}
-                />
-              </div>
-              <Stack__
-                as={"div"}
-                hasGap={true}
-                className={classNames(projectcss.all, sty.columns__kSu5R)}
-              >
-                <div className={classNames(projectcss.all, sty.column__kdBig)}>
+              <div className={classNames("all", sty.columns__kSu5R)}>
+                <div className={classNames("all", sty.column__kdBig)}>
                   <Service
                     className={classNames(
                       "__wab_instance",
@@ -519,8 +465,8 @@ function PlasmicServices__RenderFunc(props: {
                     slot={
                       <div
                         className={classNames(
-                          projectcss.all,
-                          projectcss.__wab_text,
+                          "all",
+                          "__wab_text",
                           sty.text__eGqjb
                         )}
                       >
@@ -534,14 +480,14 @@ function PlasmicServices__RenderFunc(props: {
                     {"Lip blush"}
                   </Service>
                 </div>
-                <div className={classNames(projectcss.all, sty.column__ck1F)}>
+                <div className={classNames("all", sty.column__ck1F)}>
                   <Service
                     className={classNames("__wab_instance", sty.service__lsdTh)}
                     slot={
                       <div
                         className={classNames(
-                          projectcss.all,
-                          projectcss.__wab_text,
+                          "all",
+                          "__wab_text",
                           sty.text__lTdE9
                         )}
                       >
@@ -555,7 +501,7 @@ function PlasmicServices__RenderFunc(props: {
                     {"Lip blush with colour correction"}
                   </Service>
                 </div>
-                <div className={classNames(projectcss.all, sty.column__o3Uww)}>
+                <div className={classNames("all", sty.column__o3Uww)}>
                   <Service
                     className={classNames("__wab_instance", sty.service__uQ1Uw)}
                     slot={"$120 | 2 hrs"}
@@ -566,15 +512,15 @@ function PlasmicServices__RenderFunc(props: {
                     {"6-12 week touch up"}
                   </Service>
                 </div>
-                <div className={classNames(projectcss.all, sty.column__ofXrg)}>
+                <div className={classNames("all", sty.column__ofXrg)}>
                   <Service
                     className={classNames("__wab_instance", sty.service__dDy7V)}
                     slot={"$170 | 2 hrs"}
                     slot2={
                       <div
                         className={classNames(
-                          projectcss.all,
-                          projectcss.__wab_text,
+                          "all",
+                          "__wab_text",
                           sty.text___8FdQd
                         )}
                       >
@@ -587,19 +533,118 @@ function PlasmicServices__RenderFunc(props: {
                     {"Yearly colour boost"}
                   </Service>
                 </div>
-              </Stack__>
+              </div>
+            </Reveal>
+          </section>
+          <section
+            data-plasmic-name={"brows"}
+            data-plasmic-override={overrides.brows}
+            className={classNames("all", sty.brows)}
+          >
+            <Reveal
+              className={classNames("__wab_instance", sty.reveal__s6J67)}
+              duration={1500}
+              triggerOnce={true}
+            >
+              <div className={classNames("all", sty.freeBox__tkwh3)}>
+                <h2
+                  className={classNames(
+                    "all",
+                    "h2",
+                    "h2__9XM4z",
+                    "__wab_text",
+                    sty.h2__mKhsD
+                  )}
+                >
+                  {"Brows"}
+                </h2>
+                <EyebrowSvgrepoComSvgIcon
+                  className={classNames("all", sty.svg__ayQer)}
+                  role={"img"}
+                />
+              </div>
+              <div className={classNames("all", sty.columns___1KUpY)}>
+                <div className={classNames("all", sty.column__vUakM)}>
+                  <Service
+                    className={classNames("__wab_instance", sty.service__hToQs)}
+                    slot={"$270 | 3 hrs"}
+                    slot2={
+                      "Enhance your brows with our Ombre Microshading service. Our skilled makeup artists will create a natural, gradient effect for a flawless and long-lasting look."
+                    }
+                  >
+                    {"Ombre microshading"}
+                  </Service>
+                </div>
+                <div className={classNames("all", sty.column__w5Ydz)}>
+                  <Service
+                    className={classNames("__wab_instance", sty.service__tZv2M)}
+                    slot={"$260 | 3 hrs"}
+                    slot2={
+                      "Achieve natural-looking, flawless eyebrows with our Nano Machine Hairstrokes. Precision technology creates hair-like strokes for perfect, long-lasting results in permanent makeup."
+                    }
+                  >
+                    {"Nano machine strokes"}
+                  </Service>
+                </div>
+                <div className={classNames("all", sty.column___120Va)}>
+                  <Service
+                    className={classNames(
+                      "__wab_instance",
+                      sty.service___32E1C
+                    )}
+                    slot={"$320 | 3 hrs"}
+                    slot2={
+                      "Experience the perfect blend of ombre shading and natural-looking nano strokes with our Combination Ombre and Nano Strokes service. Achieve flawless brows at our professional permanent makeup studio."
+                    }
+                  >
+                    {"Combination brows"}
+                  </Service>
+                </div>
+                <div className={classNames("all", sty.column__km2L)}>
+                  <Service
+                    className={classNames("__wab_instance", sty.service__akeUh)}
+                    slot={"$120 | 2 hrs"}
+                    slot2={
+                      "Our 6-12 week touch up service ensures your makeup remains flawless and fresh for weeks on end. Trust our professional makeup artists to enhance your beauty effortlessly."
+                    }
+                  >
+                    {"6-12 week touch up"}
+                  </Service>
+                </div>
+                <div className={classNames("all", sty.column__tnkC)}>
+                  <Service
+                    className={classNames(
+                      "__wab_instance",
+                      sty.service___1XUqE
+                    )}
+                    slot={"$170 | 2 hrs"}
+                    slot2={
+                      <div
+                        className={classNames(
+                          "all",
+                          "__wab_text",
+                          sty.text__mcs3O
+                        )}
+                      >
+                        {
+                          "Enhance your natural beauty with our Yearly Colour Boost service. Our team of professional makeup artists will refresh your look and keep you glowing all year round."
+                        }
+                      </div>
+                    }
+                  >
+                    {"Yearly colour boost"}
+                  </Service>
+                </div>
+              </div>
             </Reveal>
           </section>
           <PlasmicLink__
-            className={classNames(
-              projectcss.all,
-              projectcss.a,
-              sty.link___3Gr3Z
-            )}
+            className={classNames("all", "a", "a__9XM4z", sty.link___3Gr3Z)}
             component={Link}
             href={
               "https://book.squareup.com/appointments/r9klmrgg5nbbgr/location/LF79VDDS92H58/services"
             }
+            legacyBehavior={false}
             platform={"nextjs"}
             target={"_blank"}
             title={"Book now"}
@@ -611,11 +656,7 @@ function PlasmicServices__RenderFunc(props: {
               target={true}
             >
               <div
-                className={classNames(
-                  projectcss.all,
-                  projectcss.__wab_text,
-                  sty.text___5PKjV
-                )}
+                className={classNames("all", "__wab_text", sty.text___5PKjV)}
               >
                 {"Book now"}
               </div>
@@ -694,7 +735,9 @@ type NodeComponentProps<T extends NodeNameType> =
     variants?: PlasmicServices__VariantsArgs;
     args?: PlasmicServices__ArgsType;
     overrides?: NodeOverridesType<T>;
-  } & Omit<PlasmicServices__VariantsArgs, ReservedPropsType> & // Specify variants directly as props
+  } &
+    // Specify variants directly as props
+    Omit<PlasmicServices__VariantsArgs, ReservedPropsType> &
     // Specify args directly as props
     Omit<PlasmicServices__ArgsType, ReservedPropsType> &
     // Specify overrides for each element directly as props
@@ -759,15 +802,12 @@ export const PlasmicServices = Object.assign(
     internalVariantProps: PlasmicServices__VariantProps,
     internalArgProps: PlasmicServices__ArgProps,
 
-    // Page metadata
-    pageMetadata: {
-      title: "Elegant Ink - Services",
-      description:
-        "At Elegant Ink, we are dedicated to providing high-quality permanent makeup services that enhance your natural beauty and boost your confidence.",
-      ogImageSrc:
-        "https://site-assets.plasmic.app/f5460de3c47373fc7c1b77c39e4e4905.png",
-      canonical: "https://elegantink.au/"
-    }
+    pageMetadata: generateDynamicMetadata(wrapQueriesWithLoadingProxy({}), {
+      pageRoute: "/services",
+      pagePath: "/services",
+      params: {},
+      query: {}
+    })
   }
 );
 

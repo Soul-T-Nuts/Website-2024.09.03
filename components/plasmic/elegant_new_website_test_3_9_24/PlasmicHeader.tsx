@@ -1,6 +1,6 @@
-// @ts-nocheck
 /* eslint-disable */
 /* tslint:disable */
+// @ts-nocheck
 /* prettier-ignore-start */
 
 /** @jsxRuntime classic */
@@ -60,11 +60,11 @@ import {
 } from "@plasmicapp/react-web/lib/host";
 
 import GTag from "../../GTag"; // plasmic-import: SOrV5Rhj1cpE/component
+import { _useGlobalVariants } from "../elegant_ink_website_3_9_24/plasmic"; // plasmic-import: 9XM4zeTVVyXosWSTzSvkg2/projectModule
+import { _useStyleTokens } from "../elegant_ink_website_3_9_24/PlasmicStyleTokensProvider"; // plasmic-import: 9XM4zeTVVyXosWSTzSvkg2/styleTokensProvider
 
 import "@plasmicapp/react-web/lib/plasmic.css";
 
-import plasmic_antd_5_hostless_css from "../antd_5_hostless/plasmic.module.css"; // plasmic-import: ohDidvG9XsCeFumugENU3J/projectcss
-import projectcss from "./plasmic.module.css"; // plasmic-import: 9XM4zeTVVyXosWSTzSvkg2/projectcss
 import sty from "./PlasmicHeader.module.css"; // plasmic-import: bBEpEb60SKxb/css
 
 createPlasmicElementProxy;
@@ -131,9 +131,12 @@ function PlasmicHeader__RenderFunc(props: {
   };
 
   const __nextRouter = useNextRouter();
+
   const $ctx = useDataEnv?.() || {};
   const refsRef = React.useRef({});
   const $refs = refsRef.current;
+
+  const styleTokensClassNames = _useStyleTokens();
 
   return (
     <div
@@ -142,19 +145,18 @@ function PlasmicHeader__RenderFunc(props: {
       data-plasmic-root={true}
       data-plasmic-for-node={forNode}
       className={classNames(
-        projectcss.all,
-        projectcss.root_reset,
-        projectcss.plasmic_default_styles,
-        projectcss.plasmic_mixins,
-        projectcss.plasmic_tokens,
-        plasmic_antd_5_hostless_css.plasmic_tokens,
+        "all",
+        "root_reset_9XM4zeTVVyXosWSTzSvkg2",
+        "plasmic_default_styles",
+        "plasmic_mixins",
+        styleTokensClassNames,
         sty.root
       )}
     >
       <div
         data-plasmic-name={"nameLogo"}
         data-plasmic-override={overrides.nameLogo}
-        className={classNames(projectcss.all, sty.nameLogo)}
+        className={classNames("all", sty.nameLogo)}
       >
         <GTag
           data-plasmic-name={"gTag"}
@@ -162,13 +164,14 @@ function PlasmicHeader__RenderFunc(props: {
           className={classNames("__wab_instance", sty.gTag)}
         />
 
-        <div className={classNames(projectcss.all, sty.freeBox__phkTl)}>
+        <div className={classNames("all", sty.freeBox__phkTl)}>
           <PlasmicLink__
             data-plasmic-name={"link"}
             data-plasmic-override={overrides.link}
-            className={classNames(projectcss.all, projectcss.a, sty.link)}
+            className={classNames("all", "a", "a__9XM4z", sty.link)}
             component={Link}
             href={`/`}
+            legacyBehavior={false}
             onClick={async event => {
               const $steps = {};
             }}
@@ -198,13 +201,15 @@ function PlasmicHeader__RenderFunc(props: {
             data-plasmic-name={"name"}
             data-plasmic-override={overrides.name}
             className={classNames(
-              projectcss.all,
-              projectcss.a,
-              projectcss.__wab_text,
+              "all",
+              "a",
+              "a__9XM4z",
+              "__wab_text",
               sty.name
             )}
             component={Link}
             href={`/`}
+            legacyBehavior={false}
             platform={"nextjs"}
           >
             {"ELEGANT INK"}
@@ -214,20 +219,22 @@ function PlasmicHeader__RenderFunc(props: {
       <div
         data-plasmic-name={"links"}
         data-plasmic-override={overrides.links}
-        className={classNames(projectcss.all, sty.links)}
+        className={classNames("all", sty.links)}
       >
-        <div className={classNames(projectcss.all, sty.freeBox__aoMlU)}>
+        <div className={classNames("all", sty.freeBox__aoMlU)}>
           <PlasmicLink__
             data-plasmic-name={"home"}
             data-plasmic-override={overrides.home}
             className={classNames(
-              projectcss.all,
-              projectcss.a,
-              projectcss.__wab_text,
+              "all",
+              "a",
+              "a__9XM4z",
+              "__wab_text",
               sty.home
             )}
             component={Link}
             href={`/`}
+            legacyBehavior={false}
             platform={"nextjs"}
           >
             {"HOME"}
@@ -236,13 +243,15 @@ function PlasmicHeader__RenderFunc(props: {
             data-plasmic-name={"services"}
             data-plasmic-override={overrides.services}
             className={classNames(
-              projectcss.all,
-              projectcss.a,
-              projectcss.__wab_text,
+              "all",
+              "a",
+              "a__9XM4z",
+              "__wab_text",
               sty.services
             )}
             component={Link}
             href={`/services`}
+            legacyBehavior={false}
             platform={"nextjs"}
           >
             {"SERVICES"}
@@ -251,13 +260,15 @@ function PlasmicHeader__RenderFunc(props: {
             data-plasmic-name={"about"}
             data-plasmic-override={overrides.about}
             className={classNames(
-              projectcss.all,
-              projectcss.a,
-              projectcss.__wab_text,
+              "all",
+              "a",
+              "a__9XM4z",
+              "__wab_text",
               sty.about
             )}
             component={Link}
             href={`/about-us`}
+            legacyBehavior={false}
             platform={"nextjs"}
           >
             {"ABOUT"}
@@ -266,13 +277,15 @@ function PlasmicHeader__RenderFunc(props: {
             data-plasmic-name={"gallery"}
             data-plasmic-override={overrides.gallery}
             className={classNames(
-              projectcss.all,
-              projectcss.a,
-              projectcss.__wab_text,
+              "all",
+              "a",
+              "a__9XM4z",
+              "__wab_text",
               sty.gallery
             )}
             component={Link}
             href={`/gallery`}
+            legacyBehavior={false}
             platform={"nextjs"}
           >
             {"GALLERY"}
@@ -281,13 +294,15 @@ function PlasmicHeader__RenderFunc(props: {
             data-plasmic-name={"contact"}
             data-plasmic-override={overrides.contact}
             className={classNames(
-              projectcss.all,
-              projectcss.a,
-              projectcss.__wab_text,
+              "all",
+              "a",
+              "a__9XM4z",
+              "__wab_text",
               sty.contact
             )}
             component={Link}
             href={`/contact`}
+            legacyBehavior={false}
             platform={"nextjs"}
           >
             {"CONTACT"}
@@ -354,7 +369,9 @@ type NodeComponentProps<T extends NodeNameType> =
     variants?: PlasmicHeader__VariantsArgs;
     args?: PlasmicHeader__ArgsType;
     overrides?: NodeOverridesType<T>;
-  } & Omit<PlasmicHeader__VariantsArgs, ReservedPropsType> & // Specify variants directly as props
+  } &
+    // Specify variants directly as props
+    Omit<PlasmicHeader__VariantsArgs, ReservedPropsType> &
     // Specify args directly as props
     Omit<PlasmicHeader__ArgsType, ReservedPropsType> &
     // Specify overrides for each element directly as props

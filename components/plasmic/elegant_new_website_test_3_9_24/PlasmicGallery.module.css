@@ -49,7 +49,8 @@
   align-content: center;
   justify-items: center;
   width: 100%;
-  background: url("/plasmic/elegant_new_website_test_3_9_24/images/homeBackground0Jpeg.jpg") top 50% left 50% / cover repeat,
+  background:
+    url("/plasmic/elegant_new_website_test_3_9_24/images/homeBackground0Jpeg.jpg") top 50% left 50% / cover repeat,
     var(--token-ZS3qww8ZYgx_);
   height: 415px;
   grid-column-start: 1 !important;

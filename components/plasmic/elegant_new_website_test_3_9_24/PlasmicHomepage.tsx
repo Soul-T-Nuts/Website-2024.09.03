@@ -1,6 +1,6 @@
-// @ts-nocheck
 /* eslint-disable */
 /* tslint:disable */
+// @ts-nocheck
 /* prettier-ignore-start */
 
 /** @jsxRuntime classic */
@@ -69,14 +69,60 @@ import { sliderHelpers as SliderWrapper_Helpers } from "@plasmicpkgs/react-slick
 import Review from "../../Review"; // plasmic-import: 5Xn_beX2cxMf/component
 import FollowUs from "../../FollowUs"; // plasmic-import: ewnk8ZUxnW_n/component
 import Footer from "../../Footer"; // plasmic-import: g5tc5CVcyBLV/component
-
-import { useScreenVariants as useScreenVariantsczuL3NBhJd9 } from "./PlasmicGlobalVariant__Screen"; // plasmic-import: CzuL3-nBhJd9/globalVariant
+import { _useGlobalVariants } from "../elegant_ink_website_3_9_24/plasmic"; // plasmic-import: 9XM4zeTVVyXosWSTzSvkg2/projectModule
+import { _useStyleTokens } from "../elegant_ink_website_3_9_24/PlasmicStyleTokensProvider"; // plasmic-import: 9XM4zeTVVyXosWSTzSvkg2/styleTokensProvider
 
 import "@plasmicapp/react-web/lib/plasmic.css";
 
-import plasmic_antd_5_hostless_css from "../antd_5_hostless/plasmic.module.css"; // plasmic-import: ohDidvG9XsCeFumugENU3J/projectcss
-import projectcss from "./plasmic.module.css"; // plasmic-import: 9XM4zeTVVyXosWSTzSvkg2/projectcss
 import sty from "./PlasmicHomepage.module.css"; // plasmic-import: sv-gnnUt8_1e/css
+
+const emptyProxy: any = new Proxy(() => "", {
+  get(_, prop) {
+    return prop === Symbol.toPrimitive ? () => "" : emptyProxy;
+  }
+});
+
+function wrapQueriesWithLoadingProxy($q: any): any {
+  return new Proxy($q, {
+    get(target, queryName) {
+      const query = target[queryName];
+      return !query || query.isLoading || !query.data ? emptyProxy : query;
+    }
+  });
+}
+
+export type PageCtx = {
+  pageRoute: string;
+  pagePath: string;
+  params: Record<string, string | string[] | undefined>;
+  query: Record<string, string | string[] | undefined>;
+};
+
+export function generateDynamicMetadata($q: any, $ctx: PageCtx) {
+  return {
+    title: "Elegant Ink - Expert Permanent Makeup, Lip & Eyebrow Tattoos",
+    description:
+      "At Elegant Ink, we are dedicated to providing high-quality permanent makeup services that enhance your natural beauty and boost your confidence.",
+    openGraph: {
+      title: "Elegant Ink - Expert Permanent Makeup, Lip & Eyebrow Tattoos",
+      description:
+        "At Elegant Ink, we are dedicated to providing high-quality permanent makeup services that enhance your natural beauty and boost your confidence.",
+      images: [
+        "https://site-assets.plasmic.app/f5460de3c47373fc7c1b77c39e4e4905.png"
+      ]
+    },
+    twitter: {
+      card: "summary_large_image" as const,
+      title: "Elegant Ink - Expert Permanent Makeup, Lip & Eyebrow Tattoos",
+      description:
+        "At Elegant Ink, we are dedicated to providing high-quality permanent makeup services that enhance your natural beauty and boost your confidence.",
+      images: [
+        "https://site-assets.plasmic.app/f5460de3c47373fc7c1b77c39e4e4905.png"
+      ]
+    },
+    alternates: { canonical: "https://www.elegantink.au/" }
+  };
+}
 
 createPlasmicElementProxy;
 
@@ -147,6 +193,7 @@ function PlasmicHomepage__RenderFunc(props: {
   };
 
   const __nextRouter = useNextRouter();
+
   const $ctx = useDataEnv?.() || {};
   const refsRef = React.useRef({});
   const $refs = refsRef.current;
@@ -157,7 +204,7 @@ function PlasmicHomepage__RenderFunc(props: {
         path: "sliderCarousel.currentSlide",
         type: "private",
         variableType: "number",
-        initFunc: ({ $props, $state, $queries, $ctx }) => 0,
+        initFunc: ({ $props, $state, $queries, $q, $ctx }) => 0,
 
         refName: "sliderCarousel",
         onMutate: generateOnMutateForSpec("currentSlide", SliderWrapper_Helpers)
@@ -166,63 +213,66 @@ function PlasmicHomepage__RenderFunc(props: {
         path: "floatingMenu.plasmicAntd5SingleCollapseOpen",
         type: "private",
         variableType: "boolean",
-        initFunc: ({ $props, $state, $queries, $ctx }) => undefined
+        initFunc: ({ $props, $state, $queries, $q, $ctx }) => undefined
       }
     ],
     [$props, $ctx, $refs]
   );
+
+  const globalVariants = _useGlobalVariants();
+
   const $state = useDollarState(stateSpecs, {
     $props,
     $ctx,
     $queries: {},
+    $q: {},
     $refs
   });
 
-  const globalVariants = ensureGlobalVariants({
-    screen: useScreenVariantsczuL3NBhJd9()
-  });
+  const pageMetadata = generateDynamicMetadata(
+    wrapQueriesWithLoadingProxy({}),
+    $ctx as PageCtx
+  );
+
+  const styleTokensClassNames = _useStyleTokens();
 
   return (
     <React.Fragment>
       <Head>
         <meta name="twitter:card" content="summary_large_image" />
-        <title key="title">{PlasmicHomepage.pageMetadata.title}</title>
-        <meta
-          key="og:title"
-          property="og:title"
-          content={PlasmicHomepage.pageMetadata.title}
-        />
+        <title key="title">{pageMetadata.title}</title>
+        <meta key="og:title" property="og:title" content={pageMetadata.title} />
         <meta
           key="twitter:title"
-          name="twitter:title"
-          content={PlasmicHomepage.pageMetadata.title}
+          property="twitter:title"
+          content={pageMetadata.title}
         />
         <meta
           key="description"
-          name="description"
-          content={PlasmicHomepage.pageMetadata.description}
+          property="description"
+          content={pageMetadata.description}
         />
         <meta
           key="og:description"
           property="og:description"
-          content={PlasmicHomepage.pageMetadata.description}
+          content={pageMetadata.description}
         />
         <meta
           key="twitter:description"
-          name="twitter:description"
-          content={PlasmicHomepage.pageMetadata.description}
+          property="twitter:description"
+          content={pageMetadata.description}
         />
         <meta
           key="og:image"
           property="og:image"
-          content={PlasmicHomepage.pageMetadata.ogImageSrc}
+          content={pageMetadata.ogImageSrc}
         />
         <meta
           key="twitter:image"
-          name="twitter:image"
-          content={PlasmicHomepage.pageMetadata.ogImageSrc}
+          property="twitter:image"
+          content={pageMetadata.ogImageSrc}
         />
-        <link rel="canonical" href={PlasmicHomepage.pageMetadata.canonical} />
+        <link rel="canonical" href={pageMetadata.alternates?.canonical} />
       </Head>
 
       <style>{`
@@ -231,19 +281,18 @@ function PlasmicHomepage__RenderFunc(props: {
         }
       `}</style>
 
-      <div className={projectcss.plasmic_page_wrapper}>
+      <div className={"plasmic_page_wrapper"}>
         <div
           data-plasmic-name={"home"}
           data-plasmic-override={overrides.home}
           data-plasmic-root={true}
           data-plasmic-for-node={forNode}
           className={classNames(
-            projectcss.all,
-            projectcss.root_reset,
-            projectcss.plasmic_default_styles,
-            projectcss.plasmic_mixins,
-            projectcss.plasmic_tokens,
-            plasmic_antd_5_hostless_css.plasmic_tokens,
+            "all",
+            "root_reset_9XM4zeTVVyXosWSTzSvkg2",
+            "plasmic_default_styles",
+            "plasmic_mixins",
+            styleTokensClassNames,
             sty.home
           )}
         >
@@ -278,30 +327,35 @@ function PlasmicHomepage__RenderFunc(props: {
           <section
             data-plasmic-name={"hero"}
             data-plasmic-override={overrides.hero}
-            className={classNames(projectcss.all, sty.hero)}
+            className={classNames("all", sty.hero)}
           >
-            <div className={classNames(projectcss.all, sty.freeBox___6WbBi)}>
-              <div className={classNames(projectcss.all, sty.freeBox__qzQjM)}>
+            <div className={classNames("all", sty.freeBox___6WbBi)}>
+              <div className={classNames("all", sty.freeBox__qzQjM)}>
                 <h1
                   data-plasmic-name={"title"}
                   data-plasmic-override={overrides.title}
                   className={classNames(
-                    projectcss.all,
-                    projectcss.h1,
-                    projectcss.__wab_text,
+                    "all",
+                    "h1",
+                    "h1__9XM4z",
+                    "__wab_text",
                     sty.title
                   )}
                 >
                   <React.Fragment>
                     <span
-                      className={"plasmic_default__all plasmic_default__span"}
+                      className={
+                        "plasmic_default__all plasmic_default__span plasmic_default__span__9XM4z"
+                      }
                       style={{ color: "#F2F2F2" }}
                     >
                       {"Elegant Ink: "}
                     </span>
                     <React.Fragment>{"\n"}</React.Fragment>
                     <span
-                      className={"plasmic_default__all plasmic_default__span"}
+                      className={
+                        "plasmic_default__all plasmic_default__span plasmic_default__span__9XM4z"
+                      }
                       style={{ color: "#F2F2F2" }}
                     >
                       {"Your Expert in Permanent Makeup & Cosmetic Tattoos"}
@@ -310,14 +364,16 @@ function PlasmicHomepage__RenderFunc(props: {
                 </h1>
                 <PlasmicLink__
                   className={classNames(
-                    projectcss.all,
-                    projectcss.a,
+                    "all",
+                    "a",
+                    "a__9XM4z",
                     sty.link__fup8L
                   )}
                   component={Link}
                   href={
                     "https://book.squareup.com/appointments/r9klmrgg5nbbgr/location/LF79VDDS92H58/services"
                   }
+                  legacyBehavior={false}
                   platform={"nextjs"}
                   target={"_blank"}
                   title={"Book now"}
@@ -330,8 +386,8 @@ function PlasmicHomepage__RenderFunc(props: {
                   >
                     <div
                       className={classNames(
-                        projectcss.all,
-                        projectcss.__wab_text,
+                        "all",
+                        "__wab_text",
                         sty.text__rzBlq
                       )}
                     >
@@ -340,36 +396,39 @@ function PlasmicHomepage__RenderFunc(props: {
                   </Button>
                 </PlasmicLink__>
               </div>
-              <div
-                className={classNames(projectcss.all, sty.freeBox___084Kr)}
-              />
+              <div className={classNames("all", sty.freeBox___084Kr)} />
             </div>
           </section>
           <section
             data-plasmic-name={"mobileHero"}
             data-plasmic-override={overrides.mobileHero}
-            className={classNames(projectcss.all, sty.mobileHero)}
+            className={classNames("all", sty.mobileHero)}
           >
-            <div className={classNames(projectcss.all, sty.freeBox__whHuG)}>
-              <div className={classNames(projectcss.all, sty.freeBox__k2O)}>
+            <div className={classNames("all", sty.freeBox__whHuG)}>
+              <div className={classNames("all", sty.freeBox__k2O)}>
                 <h2
                   className={classNames(
-                    projectcss.all,
-                    projectcss.h2,
-                    projectcss.__wab_text,
+                    "all",
+                    "h2",
+                    "h2__9XM4z",
+                    "__wab_text",
                     sty.h2__sMGvx
                   )}
                 >
                   <React.Fragment>
                     <span
-                      className={"plasmic_default__all plasmic_default__span"}
+                      className={
+                        "plasmic_default__all plasmic_default__span plasmic_default__span__9XM4z"
+                      }
                       style={{ color: "#F2F2F2" }}
                     >
                       {"Elegant Ink: "}
                     </span>
                     <React.Fragment>{"\n"}</React.Fragment>
                     <span
-                      className={"plasmic_default__all plasmic_default__span"}
+                      className={
+                        "plasmic_default__all plasmic_default__span plasmic_default__span__9XM4z"
+                      }
                       style={{ color: "#F2F2F2" }}
                     >
                       {"Your Expert in Permanent Makeup & Cosmetic Tattoos\r"}
@@ -378,14 +437,16 @@ function PlasmicHomepage__RenderFunc(props: {
                 </h2>
                 <PlasmicLink__
                   className={classNames(
-                    projectcss.all,
-                    projectcss.a,
+                    "all",
+                    "a",
+                    "a__9XM4z",
                     sty.link__nqOaX
                   )}
                   component={Link}
                   href={
                     "https://book.squareup.com/appointments/r9klmrgg5nbbgr/location/LF79VDDS92H58/services"
                   }
+                  legacyBehavior={false}
                   platform={"nextjs"}
                   target={"_blank"}
                 >
@@ -397,8 +458,8 @@ function PlasmicHomepage__RenderFunc(props: {
                   >
                     <div
                       className={classNames(
-                        projectcss.all,
-                        projectcss.__wab_text,
+                        "all",
+                        "__wab_text",
                         sty.text__l5BlO
                       )}
                     >
@@ -409,29 +470,19 @@ function PlasmicHomepage__RenderFunc(props: {
               </div>
             </div>
           </section>
-          <section className={classNames(projectcss.all, sty.section___5RBp7)}>
+          <section className={classNames("all", sty.section___5RBp7)}>
             <Reveal
               className={classNames("__wab_instance", sty.reveal__qn82E)}
               duration={1500}
               triggerOnce={true}
             >
-              <Stack__
-                as={"div"}
-                hasGap={true}
-                className={classNames(projectcss.all, sty.freeBox__iOwLd)}
-              >
-                <Stack__
-                  as={"div"}
+              <div className={classNames("all", sty.freeBox__iOwLd)}>
+                <div
                   data-plasmic-name={"photos"}
                   data-plasmic-override={overrides.photos}
-                  hasGap={true}
-                  className={classNames(projectcss.all, sty.photos)}
+                  className={classNames("all", sty.photos)}
                 >
-                  <Stack__
-                    as={"div"}
-                    hasGap={true}
-                    className={classNames(projectcss.all, sty.freeBox__syQfA)}
-                  >
+                  <div className={classNames("all", sty.freeBox__syQfA)}>
                     <PlasmicImg__
                       alt={
                         "A woman receiving an eyebrow tattoo, enhancing her natural appearance with precise and professional cosmetic procedures for fuller, well-defined eyebrows."
@@ -477,31 +528,26 @@ function PlasmicHomepage__RenderFunc(props: {
                         "Achieve beautifully defined lips with professional permanent makeup."
                       }
                     />
-                  </Stack__>
-                </Stack__>
-                <Stack__
-                  as={"div"}
+                  </div>
+                </div>
+                <div
                   data-plasmic-name={"text"}
                   data-plasmic-override={overrides.text}
-                  hasGap={true}
-                  className={classNames(projectcss.all, sty.text)}
+                  className={classNames("all", sty.text)}
                 >
                   <h2
                     className={classNames(
-                      projectcss.all,
-                      projectcss.h2,
-                      projectcss.__wab_text,
+                      "all",
+                      "h2",
+                      "h2__9XM4z",
+                      "__wab_text",
                       sty.h2___7ZtwA
                     )}
                   >
                     {"About us"}
                   </h2>
                   <div
-                    className={classNames(
-                      projectcss.all,
-                      projectcss.__wab_text,
-                      sty.text__eibvr
-                    )}
+                    className={classNames("all", "__wab_text", sty.text__eibvr)}
                   >
                     {
                       "Our nano-machine hair strokes and ombre shading technique will give you natural-looking, fuller permanent eybrows"
@@ -515,20 +561,18 @@ function PlasmicHomepage__RenderFunc(props: {
                   >
                     {"Learn more"}
                   </ButtonDark>
-                </Stack__>
-              </Stack__>
+                </div>
+              </div>
             </Reveal>
           </section>
           {(
             hasVariant(globalVariants, "screen", "mobileOnly") ? true : false
           ) ? (
-            <section className={classNames(projectcss.all, sty.section__xCj1)}>
-              <Stack__
-                as={"div"}
+            <section className={classNames("all", sty.section__xCj1)}>
+              <div
                 data-plasmic-name={"photos2"}
                 data-plasmic-override={overrides.photos2}
-                hasGap={true}
-                className={classNames(projectcss.all, sty.photos2)}
+                className={classNames("all", sty.photos2)}
               >
                 <PlasmicImg__
                   alt={
@@ -575,25 +619,21 @@ function PlasmicHomepage__RenderFunc(props: {
                     "Achieve beautifully defined lips with professional permanent makeup."
                   }
                 />
-              </Stack__>
+              </div>
               <Reveal
                 className={classNames("__wab_instance", sty.reveal__cfU23)}
                 triggerOnce={true}
               >
-                <Stack__
-                  as={"div"}
-                  hasGap={true}
-                  className={classNames(projectcss.all, sty.freeBox__rzQjS)}
-                >
+                <div className={classNames("all", sty.freeBox__rzQjS)}>
                   <div
                     data-plasmic-name={"text2"}
                     data-plasmic-override={overrides.text2}
-                    className={classNames(projectcss.all, sty.text2)}
+                    className={classNames("all", sty.text2)}
                   >
                     <div
                       className={classNames(
-                        projectcss.all,
-                        projectcss.__wab_text,
+                        "all",
+                        "__wab_text",
                         sty.text__lqMaW
                       )}
                     >
@@ -601,8 +641,8 @@ function PlasmicHomepage__RenderFunc(props: {
                     </div>
                     <div
                       className={classNames(
-                        projectcss.all,
-                        projectcss.__wab_text,
+                        "all",
+                        "__wab_text",
                         sty.text__ytR4
                       )}
                     >
@@ -621,8 +661,8 @@ function PlasmicHomepage__RenderFunc(props: {
                     >
                       <div
                         className={classNames(
-                          projectcss.all,
-                          projectcss.__wab_text,
+                          "all",
+                          "__wab_text",
                           sty.text__hhq9N
                         )}
                       >
@@ -630,14 +670,14 @@ function PlasmicHomepage__RenderFunc(props: {
                       </div>
                     </ButtonDark>
                   </div>
-                </Stack__>
+                </div>
               </Reveal>
             </section>
           ) : null}
           <section
             data-plasmic-name={"reviews"}
             data-plasmic-override={overrides.reviews}
-            className={classNames(projectcss.all, sty.reviews)}
+            className={classNames("all", sty.reviews)}
           >
             <Reveal
               className={classNames("__wab_instance", sty.reveal__iHeid)}
@@ -645,23 +685,20 @@ function PlasmicHomepage__RenderFunc(props: {
               effect={"fade"}
               triggerOnce={true}
             >
-              <div className={classNames(projectcss.all, sty.freeBox__ju6)}>
+              <div className={classNames("all", sty.freeBox__ju6)}>
                 <h2
                   className={classNames(
-                    projectcss.all,
-                    projectcss.h2,
-                    projectcss.__wab_text,
+                    "all",
+                    "h2",
+                    "h2__9XM4z",
+                    "__wab_text",
                     sty.h2__nShMt
                   )}
                 >
                   {"Reviews"}
                 </h2>
                 <div
-                  className={classNames(
-                    projectcss.all,
-                    projectcss.__wab_text,
-                    sty.text__e9Ndg
-                  )}
+                  className={classNames("all", "__wab_text", sty.text__e9Ndg)}
                 >
                   {"Here's what our customers have to say about us"}
                 </div>
@@ -710,12 +747,7 @@ function PlasmicHomepage__RenderFunc(props: {
                       data-plasmic-override={overrides.sliderCarousel}
                       {...child$Props}
                     >
-                      <div
-                        className={classNames(
-                          projectcss.all,
-                          sty.freeBox___7CxMs
-                        )}
-                      >
+                      <div className={classNames("all", sty.freeBox___7CxMs)}>
                         <Review
                           className={classNames(
                             "__wab_instance",
@@ -727,12 +759,7 @@ function PlasmicHomepage__RenderFunc(props: {
                           }
                         />
                       </div>
-                      <div
-                        className={classNames(
-                          projectcss.all,
-                          sty.freeBox__cpM66
-                        )}
-                      >
+                      <div className={classNames("all", sty.freeBox__cpM66)}>
                         <Review
                           className={classNames(
                             "__wab_instance",
@@ -744,12 +771,7 @@ function PlasmicHomepage__RenderFunc(props: {
                           }
                         />
                       </div>
-                      <div
-                        className={classNames(
-                          projectcss.all,
-                          sty.freeBox__lWlgD
-                        )}
-                      >
+                      <div className={classNames("all", sty.freeBox__lWlgD)}>
                         <Review
                           className={classNames(
                             "__wab_instance",
@@ -761,12 +783,7 @@ function PlasmicHomepage__RenderFunc(props: {
                           }
                         />
                       </div>
-                      <div
-                        className={classNames(
-                          projectcss.all,
-                          sty.freeBox__paVyd
-                        )}
-                      >
+                      <div className={classNames("all", sty.freeBox__paVyd)}>
                         <Review
                           className={classNames(
                             "__wab_instance",
@@ -775,8 +792,8 @@ function PlasmicHomepage__RenderFunc(props: {
                           name={
                             <div
                               className={classNames(
-                                projectcss.all,
-                                projectcss.__wab_text,
+                                "all",
+                                "__wab_text",
                                 sty.text__w94Bx
                               )}
                             >
@@ -801,15 +818,12 @@ function PlasmicHomepage__RenderFunc(props: {
           />
 
           <PlasmicLink__
-            className={classNames(
-              projectcss.all,
-              projectcss.a,
-              sty.link__h5Q3E
-            )}
+            className={classNames("all", "a", "a__9XM4z", sty.link__h5Q3E)}
             component={Link}
             href={
               "https://book.squareup.com/appointments/r9klmrgg5nbbgr/location/LF79VDDS92H58/services"
             }
+            legacyBehavior={false}
             platform={"nextjs"}
             target={"_blank"}
             title={"Book now"}
@@ -820,13 +834,7 @@ function PlasmicHomepage__RenderFunc(props: {
               className={classNames("__wab_instance", sty.bookButton3)}
               target={true}
             >
-              <div
-                className={classNames(
-                  projectcss.all,
-                  projectcss.__wab_text,
-                  sty.text__rmXuh
-                )}
-              >
+              <div className={classNames("all", "__wab_text", sty.text__rmXuh)}>
                 {"Book now"}
               </div>
             </Button>
@@ -919,7 +927,9 @@ type NodeComponentProps<T extends NodeNameType> =
     variants?: PlasmicHomepage__VariantsArgs;
     args?: PlasmicHomepage__ArgsType;
     overrides?: NodeOverridesType<T>;
-  } & Omit<PlasmicHomepage__VariantsArgs, ReservedPropsType> & // Specify variants directly as props
+  } &
+    // Specify variants directly as props
+    Omit<PlasmicHomepage__VariantsArgs, ReservedPropsType> &
     // Specify args directly as props
     Omit<PlasmicHomepage__ArgsType, ReservedPropsType> &
     // Specify overrides for each element directly as props
@@ -998,15 +1008,12 @@ export const PlasmicHomepage = Object.assign(
         "permanent makeup, cosmetic tattooing, lip tattoo, eyebrow tattoo, Sydney, beauty, Elegant Ink"
     },
 
-    // Page metadata
-    pageMetadata: {
-      title: "Elegant Ink - Expert Permanent Makeup, Lip & Eyebrow Tattoos",
-      description:
-        "At Elegant Ink, we are dedicated to providing high-quality permanent makeup services that enhance your natural beauty and boost your confidence.",
-      ogImageSrc:
-        "https://site-assets.plasmic.app/f5460de3c47373fc7c1b77c39e4e4905.png",
-      canonical: "https://www.elegantink.au/"
-    }
+    pageMetadata: generateDynamicMetadata(wrapQueriesWithLoadingProxy({}), {
+      pageRoute: "/",
+      pagePath: "/",
+      params: {},
+      query: {}
+    })
   }
 );
 

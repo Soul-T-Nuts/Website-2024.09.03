@@ -1,6 +1,18 @@
+@import "../react_slick/plasmic.css"; /* plasmic-import: r3ASNrnyvLLLAtDvzUioQ/projectcss */
+@import "../react_awesome_reveal/plasmic.css"; /* plasmic-import: 58GpZjZCWTaJ8AUhpCwt2K/projectcss */
+@import "../plasmic_basic_components/plasmic.css"; /* plasmic-import: caTPwKxj5ZrD9LQ7DMdK4Z/projectcss */
+@import "../plasmic_embed_css/plasmic.css"; /* plasmic-import: 8PtdGodUbexNYgkuyBUcWu/projectcss */
+@import "../plasmic_link_preview/plasmic.css"; /* plasmic-import: 3m3vFk1dnCzZnwT8k489Jy/projectcss */
+@import "../antd_5_hostless/plasmic.css"; /* plasmic-import: ohDidvG9XsCeFumugENU3J/projectcss */
+@import "../plasmic_query/plasmic.css"; /* plasmic-import: YUiM7yqBWAqsh8KSnrdj7/projectcss */
+@import "../plasmic_cms/plasmic.css"; /* plasmic-import: hjKYmYi6HMwK6TRyk7ew5R/projectcss */
+@import "../plasmic_nav/plasmic.css"; /* plasmic-import: 7nJ7UcFmq9UzB6eXfC5z4a/projectcss */
+@import "../radix_ui/plasmic.css"; /* plasmic-import: sqPBLwEBBKHA2WDuGb17eV/projectcss */
+@import "../react_scroll_parallax_global/plasmic.css"; /* plasmic-import: 84wxoth5npGrp6RRXPL88z/projectcss */
+@import "../loading_boundary/plasmic.css"; /* plasmic-import: 9Vr5YWkf3w7jj6SsTcCEta/projectcss */
 @import url("https://fonts.googleapis.com/css2?family=Inter%3Aital%2Cwght%400%2C400%3B0%2C500%3B0%2C600%3B0%2C700%3B0%2C900&family=Inconsolata%3Aital%2Cwght%400%2C400%3B0%2C500%3B0%2C600%3B0%2C700%3B0%2C900&family=Biryani%3Aital%2Cwght%400%2C400%3B0%2C600%3B0%2C700%3B0%2C900&display=swap");
 
-.plasmic_tokens {
+.plasmic_tokens_9XM4zeTVVyXosWSTzSvkg2 {
   --token-vk7OyacY6Wry: 32px;
   --plasmic-token-heading-1: var(--token-vk7OyacY6Wry);
   --token-NKEpXAZVgChs: #535353;
@@ -27,7 +39,7 @@
   --plasmic-token-535353: var(--token-H6tNR1ptEC5l);
 }
 
-.plasmic_tokens {
+.plasmic_tokens_9XM4zeTVVyXosWSTzSvkg2 {
   --plsmc-standard-width: 800px;
   --plsmc-wide-width: 1280px;
   --plsmc-viewport-gap: 16px;
@@ -172,6 +184,8 @@
   background: none;
   background-size: 100% 100%;
   background-repeat: no-repeat;
+  row-gap: 0px;
+  column-gap: 0px;
   box-shadow: none;
   box-sizing: border-box;
   text-decoration-line: none;
@@ -185,6 +199,8 @@
   background: none;
   background-size: 100% 100%;
   background-repeat: no-repeat;
+  row-gap: 0px;
+  column-gap: 0px;
   box-shadow: none;
   box-sizing: border-box;
   margin: 0;
@@ -347,6 +363,74 @@
   text-transform: inherit;
 }
 
+:where(.b) {
+  font-family: inherit;
+  line-height: inherit;
+  font-size: inherit;
+  color: inherit;
+  text-transform: inherit;
+}
+:where(.__wab_expr_html_text b) {
+  white-space: inherit;
+  font-family: inherit;
+  line-height: inherit;
+  font-size: inherit;
+  color: inherit;
+  text-transform: inherit;
+}
+
+:where(.i) {
+  font-family: inherit;
+  line-height: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  color: inherit;
+  text-transform: inherit;
+}
+:where(.__wab_expr_html_text i) {
+  white-space: inherit;
+  font-family: inherit;
+  line-height: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  color: inherit;
+  text-transform: inherit;
+}
+
+:where(.em) {
+  font-family: inherit;
+  line-height: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  color: inherit;
+  text-transform: inherit;
+}
+:where(.__wab_expr_html_text em) {
+  white-space: inherit;
+  font-family: inherit;
+  line-height: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  color: inherit;
+  text-transform: inherit;
+}
+
+:where(.strong) {
+  font-family: inherit;
+  line-height: inherit;
+  font-size: inherit;
+  color: inherit;
+  text-transform: inherit;
+}
+:where(.__wab_expr_html_text strong) {
+  white-space: inherit;
+  font-family: inherit;
+  line-height: inherit;
+  font-size: inherit;
+  color: inherit;
+  text-transform: inherit;
+}
+
 :where(.h1) {
   font-size: inherit;
   font-weight: inherit;
@@ -470,7 +554,7 @@
 .__wab_expr_html_text {
   white-space: normal;
 }
-:where(.root_reset) {
+:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2) {
   font-family: var(--mixin-ilqn6Gj9s8Ko_font-family);
   font-size: var(--mixin-ilqn6Gj9s8Ko_font-size);
   font-weight: var(--mixin-ilqn6Gj9s8Ko_font-weight);
@@ -483,11 +567,11 @@
   white-space: var(--mixin-ilqn6Gj9s8Ko_white-space);
 }
 
-:where(.root_reset) h1:where(.h1),
-h1:where(.root_reset.h1),
-:where(.root_reset .__wab_expr_html_text) h1,
-:where(.root_reset_tags) h1,
-h1:where(.root_reset_tags) {
+:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2) h1:where(.h1__9XM4z),
+h1:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2.h1__9XM4z),
+:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2 .__wab_expr_html_text) h1,
+:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2_tags) h1,
+h1:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2_tags) {
   color: var(--mixin-QWAC1RzQo4tI_color);
   font-weight: var(--mixin-QWAC1RzQo4tI_font-weight);
   font-size: var(--mixin-QWAC1RzQo4tI_font-size);
@@ -495,11 +579,11 @@ h1:where(.root_reset_tags) {
   letter-spacing: var(--mixin-QWAC1RzQo4tI_letter-spacing);
 }
 
-:where(.root_reset) h2:where(.h2),
-h2:where(.root_reset.h2),
-:where(.root_reset .__wab_expr_html_text) h2,
-:where(.root_reset_tags) h2,
-h2:where(.root_reset_tags) {
+:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2) h2:where(.h2__9XM4z),
+h2:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2.h2__9XM4z),
+:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2 .__wab_expr_html_text) h2,
+:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2_tags) h2,
+h2:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2_tags) {
   color: var(--mixin-bzhuu7O3Vll7_color);
   font-size: var(--mixin-bzhuu7O3Vll7_font-size);
   font-weight: var(--mixin-bzhuu7O3Vll7_font-weight);
@@ -507,42 +591,42 @@ h2:where(.root_reset_tags) {
   line-height: var(--mixin-bzhuu7O3Vll7_line-height);
 }
 
-:where(.root_reset) a:where(.a),
-a:where(.root_reset.a),
-:where(.root_reset .__wab_expr_html_text) a,
-:where(.root_reset_tags) a,
-a:where(.root_reset_tags) {
+:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2) a:where(.a__9XM4z),
+a:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2.a__9XM4z),
+:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2 .__wab_expr_html_text) a,
+:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2_tags) a,
+a:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2_tags) {
   color: var(--mixin-ISHOx-lATx47_color);
   filter: var(--mixin-ISHOx-lATx47_filter);
 }
 
-:where(.root_reset) h3:where(.h3),
-h3:where(.root_reset.h3),
-:where(.root_reset .__wab_expr_html_text) h3,
-:where(.root_reset_tags) h3,
-h3:where(.root_reset_tags) {
+:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2) h3:where(.h3__9XM4z),
+h3:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2.h3__9XM4z),
+:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2 .__wab_expr_html_text) h3,
+:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2_tags) h3,
+h3:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2_tags) {
   color: var(--mixin-jpKFgLFWNcGd_color);
   font-size: var(--mixin-jpKFgLFWNcGd_font-size);
   font-weight: var(--mixin-jpKFgLFWNcGd_font-weight);
   line-height: var(--mixin-jpKFgLFWNcGd_line-height);
 }
 
-:where(.root_reset) h4:where(.h4),
-h4:where(.root_reset.h4),
-:where(.root_reset .__wab_expr_html_text) h4,
-:where(.root_reset_tags) h4,
-h4:where(.root_reset_tags) {
+:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2) h4:where(.h4__9XM4z),
+h4:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2.h4__9XM4z),
+:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2 .__wab_expr_html_text) h4,
+:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2_tags) h4,
+h4:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2_tags) {
   color: var(--mixin-1yXYxKIsjFiT_color);
   font-size: var(--mixin-1yXYxKIsjFiT_font-size);
   font-weight: var(--mixin-1yXYxKIsjFiT_font-weight);
   line-height: var(--mixin-1yXYxKIsjFiT_line-height);
 }
 
-:where(.root_reset) code:where(.code),
-code:where(.root_reset.code),
-:where(.root_reset .__wab_expr_html_text) code,
-:where(.root_reset_tags) code,
-code:where(.root_reset_tags) {
+:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2) code:where(.code__9XM4z),
+code:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2.code__9XM4z),
+:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2 .__wab_expr_html_text) code,
+:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2_tags) code,
+code:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2_tags) {
   background: #f8f8f8;
   font-family: var(--mixin-zklu187J99b8_font-family);
   border-radius: var(--mixin-zklu187J99b8_border-top-left-radius)
@@ -567,11 +651,11 @@ code:where(.root_reset_tags) {
     var(--mixin-zklu187J99b8_border-left-color);
 }
 
-:where(.root_reset) blockquote:where(.blockquote),
-blockquote:where(.root_reset.blockquote),
-:where(.root_reset .__wab_expr_html_text) blockquote,
-:where(.root_reset_tags) blockquote,
-blockquote:where(.root_reset_tags) {
+:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2) blockquote:where(.blockquote__9XM4z),
+blockquote:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2.blockquote__9XM4z),
+:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2 .__wab_expr_html_text) blockquote,
+:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2_tags) blockquote,
+blockquote:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2_tags) {
   color: var(--mixin-EEjujdOlI13x_color);
   padding-left: var(--mixin-EEjujdOlI13x_padding-left);
   border-left: var(--mixin-EEjujdOlI13x_border-left-width)
@@ -579,11 +663,11 @@ blockquote:where(.root_reset_tags) {
     var(--mixin-EEjujdOlI13x_border-left-color);
 }
 
-:where(.root_reset) pre:where(.pre),
-pre:where(.root_reset.pre),
-:where(.root_reset .__wab_expr_html_text) pre,
-:where(.root_reset_tags) pre,
-pre:where(.root_reset_tags) {
+:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2) pre:where(.pre__9XM4z),
+pre:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2.pre__9XM4z),
+:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2 .__wab_expr_html_text) pre,
+:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2_tags) pre,
+pre:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2_tags) {
   background: #f8f8f8;
   font-family: var(--mixin-uEslCjOhSGI1_font-family);
   border-radius: var(--mixin-uEslCjOhSGI1_border-top-left-radius)
@@ -608,11 +692,11 @@ pre:where(.root_reset_tags) {
     var(--mixin-uEslCjOhSGI1_border-left-color);
 }
 
-:where(.root_reset) ul:where(.ul),
-ul:where(.root_reset.ul),
-:where(.root_reset .__wab_expr_html_text) ul,
-:where(.root_reset_tags) ul,
-ul:where(.root_reset_tags) {
+:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2) ul:where(.ul__9XM4z),
+ul:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2.ul__9XM4z),
+:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2 .__wab_expr_html_text) ul,
+:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2_tags) ul,
+ul:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2_tags) {
   display: var(--mixin-BjfMR7rFs_5q_display);
   flex-direction: var(--mixin-BjfMR7rFs_5q_flex-direction);
   align-items: var(--mixin-BjfMR7rFs_5q_align-items);
@@ -621,14 +705,14 @@ ul:where(.root_reset_tags) {
   padding-left: var(--mixin-BjfMR7rFs_5q_padding-left);
   position: var(--mixin-BjfMR7rFs_5q_position);
   list-style-type: var(--mixin-BjfMR7rFs_5q_list-style-type);
-  flex-column-gap: var(--mixin-BjfMR7rFs_5q_flex-column-gap);
+  column-gap: var(--mixin-BjfMR7rFs_5q_column-gap);
 }
 
-:where(.root_reset) ol:where(.ol),
-ol:where(.root_reset.ol),
-:where(.root_reset .__wab_expr_html_text) ol,
-:where(.root_reset_tags) ol,
-ol:where(.root_reset_tags) {
+:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2) ol:where(.ol__9XM4z),
+ol:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2.ol__9XM4z),
+:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2 .__wab_expr_html_text) ol,
+:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2_tags) ol,
+ol:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2_tags) {
   display: var(--mixin--I0HmCpIWvQ7_display);
   flex-direction: var(--mixin--I0HmCpIWvQ7_flex-direction);
   align-items: var(--mixin--I0HmCpIWvQ7_align-items);
@@ -637,56 +721,56 @@ ol:where(.root_reset_tags) {
   padding-left: var(--mixin--I0HmCpIWvQ7_padding-left);
   position: var(--mixin--I0HmCpIWvQ7_position);
   list-style-type: var(--mixin--I0HmCpIWvQ7_list-style-type);
-  flex-column-gap: var(--mixin--I0HmCpIWvQ7_flex-column-gap);
+  column-gap: var(--mixin--I0HmCpIWvQ7_column-gap);
 }
 
-:where(.root_reset) h5:where(.h5),
-h5:where(.root_reset.h5),
-:where(.root_reset .__wab_expr_html_text) h5,
-:where(.root_reset_tags) h5,
-h5:where(.root_reset_tags) {
+:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2) h5:where(.h5__9XM4z),
+h5:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2.h5__9XM4z),
+:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2 .__wab_expr_html_text) h5,
+:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2_tags) h5,
+h5:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2_tags) {
   color: var(--mixin-ClQrCZc-U-8q_color);
   font-size: var(--mixin-ClQrCZc-U-8q_font-size);
   font-weight: var(--mixin-ClQrCZc-U-8q_font-weight);
   line-height: var(--mixin-ClQrCZc-U-8q_line-height);
 }
 
-:where(.root_reset) h6:where(.h6),
-h6:where(.root_reset.h6),
-:where(.root_reset .__wab_expr_html_text) h6,
-:where(.root_reset_tags) h6,
-h6:where(.root_reset_tags) {
+:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2) h6:where(.h6__9XM4z),
+h6:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2.h6__9XM4z),
+:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2 .__wab_expr_html_text) h6,
+:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2_tags) h6,
+h6:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2_tags) {
   color: var(--mixin-WwwSPEV4Bhas_color);
   font-size: var(--mixin-WwwSPEV4Bhas_font-size);
   font-weight: var(--mixin-WwwSPEV4Bhas_font-weight);
   line-height: var(--mixin-WwwSPEV4Bhas_line-height);
 }
 
-:where(.root_reset) a:where(.a):hover,
-a:where(.root_reset.a):hover,
-:where(.root_reset .__wab_expr_html_text) a:hover,
-:where(.root_reset_tags) a:hover,
-a:where(.root_reset_tags):hover {
+:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2) a:where(.a__9XM4z):hover,
+a:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2.a__9XM4z):hover,
+:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2 .__wab_expr_html_text) a:hover,
+:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2_tags) a:hover,
+a:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2_tags):hover {
   color: var(--mixin-vu5gQjKxoF_6_color);
 }
 
-:where(.root_reset) li:where(.li),
-li:where(.root_reset.li),
-:where(.root_reset .__wab_expr_html_text) li,
-:where(.root_reset_tags) li,
-li:where(.root_reset_tags) {
+:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2) li:where(.li__9XM4z),
+li:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2.li__9XM4z),
+:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2 .__wab_expr_html_text) li,
+:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2_tags) li,
+li:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2_tags) {
 }
 
-:where(.root_reset) p:where(.p),
-p:where(.root_reset.p),
-:where(.root_reset .__wab_expr_html_text) p,
-:where(.root_reset_tags) p,
-p:where(.root_reset_tags) {
+:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2) p:where(.p__9XM4z),
+p:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2.p__9XM4z),
+:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2 .__wab_expr_html_text) p,
+:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2_tags) p,
+p:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2_tags) {
 }
 
-:where(.root_reset) a:where(.a):active,
-a:where(.root_reset.a):active,
-:where(.root_reset .__wab_expr_html_text) a:active,
-:where(.root_reset_tags) a:active,
-a:where(.root_reset_tags):active {
+:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2) a:where(.a__9XM4z):active,
+a:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2.a__9XM4z):active,
+:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2 .__wab_expr_html_text) a:active,
+:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2_tags) a:active,
+a:where(.root_reset_9XM4zeTVVyXosWSTzSvkg2_tags):active {
 }

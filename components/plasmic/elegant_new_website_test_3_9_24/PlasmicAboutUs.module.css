@@ -49,7 +49,8 @@
   align-content: center;
   justify-items: center;
   width: 100%;
-  background: url("/plasmic/elegant_new_website_test_3_9_24/images/homeBackground0Jpeg.jpg") top 50% left 50% / cover repeat,
+  background:
+    url("/plasmic/elegant_new_website_test_3_9_24/images/homeBackground0Jpeg.jpg") top 50% left 50% / cover repeat,
     var(--token-ZS3qww8ZYgx_);
   height: 415px;
   grid-column-start: 1 !important;
@@ -225,53 +226,27 @@
   display: flex;
   flex-direction: row;
   position: relative;
+  align-items: stretch;
+  justify-content: flex-start;
   width: 100%;
   height: auto;
   max-width: 100%;
+  column-gap: 20px;
   min-width: 0;
   padding: 8px;
-}
-.freeBox__lsIiL > :global(.__wab_flex-container) {
-  flex-direction: row;
-  align-items: stretch;
-  justify-content: flex-start;
-  min-width: 0;
-  margin-left: calc(0px - 20px);
-  width: calc(100% + 20px);
-}
-.freeBox__lsIiL > :global(.__wab_flex-container) > *,
-.freeBox__lsIiL > :global(.__wab_flex-container) > :global(.__wab_slot) > *,
-.freeBox__lsIiL > :global(.__wab_flex-container) > picture > img,
-.freeBox__lsIiL
-  > :global(.__wab_flex-container)
-  > :global(.__wab_slot)
-  > picture
-  > img {
-  margin-left: 20px;
 }
 .text {
   display: flex;
   flex-direction: column;
   position: relative;
+  align-items: center;
+  justify-content: center;
   width: 100%;
   height: auto;
   max-width: 100%;
+  row-gap: 20px;
   min-width: 0;
   padding: 8px;
-}
-.text > :global(.__wab_flex-container) {
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-width: 0;
-  margin-top: calc(0px - 20px);
-  height: calc(100% + 20px);
-}
-.text > :global(.__wab_flex-container) > *,
-.text > :global(.__wab_flex-container) > :global(.__wab_slot) > *,
-.text > :global(.__wab_flex-container) > picture > img,
-.text > :global(.__wab_flex-container) > :global(.__wab_slot) > picture > img {
-  margin-top: 20px;
 }
 .h2__zjr60 {
   position: relative;
@@ -298,58 +273,28 @@
   display: flex;
   flex-direction: column;
   position: relative;
+  align-items: center;
+  justify-content: center;
   width: 100%;
   height: auto;
   max-width: 100%;
   overflow: hidden;
+  row-gap: 15px;
   min-width: 0;
   padding: 8px;
-}
-.photos > :global(.__wab_flex-container) {
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-width: 0;
-  margin-top: calc(0px - 15px);
-  height: calc(100% + 15px);
-}
-.photos > :global(.__wab_flex-container) > *,
-.photos > :global(.__wab_flex-container) > :global(.__wab_slot) > *,
-.photos > :global(.__wab_flex-container) > picture > img,
-.photos
-  > :global(.__wab_flex-container)
-  > :global(.__wab_slot)
-  > picture
-  > img {
-  margin-top: 15px;
 }
 .freeBox__x2W1Y {
   display: flex;
   flex-direction: row;
   position: relative;
+  align-items: stretch;
+  justify-content: center;
   width: 100%;
   height: auto;
   max-width: 100%;
+  column-gap: 15px;
   min-width: 0;
   padding: 8px;
-}
-.freeBox__x2W1Y > :global(.__wab_flex-container) {
-  flex-direction: row;
-  align-items: stretch;
-  justify-content: center;
-  min-width: 0;
-  margin-left: calc(0px - 15px);
-  width: calc(100% + 15px);
-}
-.freeBox__x2W1Y > :global(.__wab_flex-container) > *,
-.freeBox__x2W1Y > :global(.__wab_flex-container) > :global(.__wab_slot) > *,
-.freeBox__x2W1Y > :global(.__wab_flex-container) > picture > img,
-.freeBox__x2W1Y
-  > :global(.__wab_flex-container)
-  > :global(.__wab_slot)
-  > picture
-  > img {
-  margin-left: 15px;
 }
 .img___50Ko8 {
   object-fit: cover;
@@ -398,29 +343,14 @@
   display: flex;
   flex-direction: row;
   position: relative;
+  align-items: stretch;
+  justify-content: flex-start;
   width: 100%;
   height: auto;
   max-width: 100%;
+  column-gap: 20px;
   min-width: 0;
   padding: 8px;
-}
-.freeBox__qhgSi > :global(.__wab_flex-container) {
-  flex-direction: row;
-  align-items: stretch;
-  justify-content: flex-start;
-  min-width: 0;
-  margin-left: calc(0px - 20px);
-  width: calc(100% + 20px);
-}
-.freeBox__qhgSi > :global(.__wab_flex-container) > *,
-.freeBox__qhgSi > :global(.__wab_flex-container) > :global(.__wab_slot) > *,
-.freeBox__qhgSi > :global(.__wab_flex-container) > picture > img,
-.freeBox__qhgSi
-  > :global(.__wab_flex-container)
-  > :global(.__wab_slot)
-  > picture
-  > img {
-  margin-left: 20px;
 }
 .text2 {
   display: flex;
@@ -461,36 +391,21 @@
   display: flex;
   flex-direction: column;
   position: relative;
+  align-items: center;
+  justify-content: center;
   width: 100%;
   height: auto;
   max-width: 100%;
   overflow: hidden;
+  row-gap: 15px;
   min-width: 0;
   padding: 8px;
-}
-.photos2 > :global(.__wab_flex-container) {
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-width: 0;
-  margin-top: calc(0px - 15px);
-  height: calc(100% + 15px);
-}
-.photos2 > :global(.__wab_flex-container) > *,
-.photos2 > :global(.__wab_flex-container) > :global(.__wab_slot) > *,
-.photos2 > :global(.__wab_flex-container) > picture > img,
-.photos2
-  > :global(.__wab_flex-container)
-  > :global(.__wab_slot)
-  > picture
-  > img {
-  margin-top: 15px;
 }
 .img___28Htt {
   width: 100%;
   position: relative;
   height: 250px;
-  margin-top: calc(30px + 15px) !important;
+  margin-top: 30px;
   object-fit: contain;
   margin-bottom: 30px;
   min-width: 0;

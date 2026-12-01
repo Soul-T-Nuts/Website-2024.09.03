@@ -1,6 +1,6 @@
-// @ts-nocheck
 /* eslint-disable */
 /* tslint:disable */
+// @ts-nocheck
 /* prettier-ignore-start */
 
 /** @jsxRuntime classic */
@@ -59,10 +59,11 @@ import {
   useGlobalActions
 } from "@plasmicapp/react-web/lib/host";
 
+import { _useGlobalVariants } from "../elegant_ink_website_3_9_24/plasmic"; // plasmic-import: 9XM4zeTVVyXosWSTzSvkg2/projectModule
+import { _useStyleTokens } from "../elegant_ink_website_3_9_24/PlasmicStyleTokensProvider"; // plasmic-import: 9XM4zeTVVyXosWSTzSvkg2/styleTokensProvider
+
 import "@plasmicapp/react-web/lib/plasmic.css";
 
-import plasmic_antd_5_hostless_css from "../antd_5_hostless/plasmic.module.css"; // plasmic-import: ohDidvG9XsCeFumugENU3J/projectcss
-import projectcss from "./plasmic.module.css"; // plasmic-import: 9XM4zeTVVyXosWSTzSvkg2/projectcss
 import sty from "./PlasmicReview.module.css"; // plasmic-import: 5Xn_beX2cxMf/css
 
 import StarSvgrepoComSvg2Icon from "./icons/PlasmicIcon__StarSvgrepoComSvg2"; // plasmic-import: efBSNMGvhDhL/icon
@@ -126,9 +127,12 @@ function PlasmicReview__RenderFunc(props: {
   };
 
   const __nextRouter = useNextRouter();
+
   const $ctx = useDataEnv?.() || {};
   const refsRef = React.useRef({});
   const $refs = refsRef.current;
+
+  const styleTokensClassNames = _useStyleTokens();
 
   return (
     <div
@@ -137,23 +141,22 @@ function PlasmicReview__RenderFunc(props: {
       data-plasmic-root={true}
       data-plasmic-for-node={forNode}
       className={classNames(
-        projectcss.all,
-        projectcss.root_reset,
-        projectcss.plasmic_default_styles,
-        projectcss.plasmic_mixins,
-        projectcss.plasmic_tokens,
-        plasmic_antd_5_hostless_css.plasmic_tokens,
+        "all",
+        "root_reset_9XM4zeTVVyXosWSTzSvkg2",
+        "plasmic_default_styles",
+        "plasmic_mixins",
+        styleTokensClassNames,
         sty.root
       )}
     >
-      <div className={classNames(projectcss.all, sty.freeBox__yswlY)}>
+      <div className={classNames("all", sty.freeBox__yswlY)}>
         {renderPlasmicSlot({
           defaultContents: "Name",
           value: args.name,
           className: classNames(sty.slotTargetName)
         })}
       </div>
-      <div className={classNames(projectcss.all, sty.freeBox__iStAz)}>
+      <div className={classNames("all", sty.freeBox__iStAz)}>
         {(_par => (!_par ? [] : Array.isArray(_par) ? _par : [_par]))(
           (() => {
             try {
@@ -175,14 +178,14 @@ function PlasmicReview__RenderFunc(props: {
             <StarSvgrepoComSvg2Icon
               data-plasmic-name={"svg"}
               data-plasmic-override={overrides.svg}
-              className={classNames(projectcss.all, sty.svg)}
+              className={classNames("all", sty.svg)}
               key={currentIndex}
               role={"img"}
             />
           );
         })}
       </div>
-      <div className={classNames(projectcss.all, sty.freeBox__cnVz)}>
+      <div className={classNames("all", sty.freeBox__cnVz)}>
         {renderPlasmicSlot({
           defaultContents: "Review",
           value: args.review,
@@ -216,7 +219,9 @@ type NodeComponentProps<T extends NodeNameType> =
     variants?: PlasmicReview__VariantsArgs;
     args?: PlasmicReview__ArgsType;
     overrides?: NodeOverridesType<T>;
-  } & Omit<PlasmicReview__VariantsArgs, ReservedPropsType> & // Specify variants directly as props
+  } &
+    // Specify variants directly as props
+    Omit<PlasmicReview__VariantsArgs, ReservedPropsType> &
     // Specify args directly as props
     Omit<PlasmicReview__ArgsType, ReservedPropsType> &
     // Specify overrides for each element directly as props

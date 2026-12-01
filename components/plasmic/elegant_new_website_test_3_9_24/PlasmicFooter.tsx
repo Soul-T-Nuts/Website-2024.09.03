@@ -1,6 +1,6 @@
-// @ts-nocheck
 /* eslint-disable */
 /* tslint:disable */
+// @ts-nocheck
 /* prettier-ignore-start */
 
 /** @jsxRuntime classic */
@@ -59,10 +59,11 @@ import {
   useGlobalActions
 } from "@plasmicapp/react-web/lib/host";
 
+import { _useGlobalVariants } from "../elegant_ink_website_3_9_24/plasmic"; // plasmic-import: 9XM4zeTVVyXosWSTzSvkg2/projectModule
+import { _useStyleTokens } from "../elegant_ink_website_3_9_24/PlasmicStyleTokensProvider"; // plasmic-import: 9XM4zeTVVyXosWSTzSvkg2/styleTokensProvider
+
 import "@plasmicapp/react-web/lib/plasmic.css";
 
-import plasmic_antd_5_hostless_css from "../antd_5_hostless/plasmic.module.css"; // plasmic-import: ohDidvG9XsCeFumugENU3J/projectcss
-import projectcss from "./plasmic.module.css"; // plasmic-import: 9XM4zeTVVyXosWSTzSvkg2/projectcss
 import sty from "./PlasmicFooter.module.css"; // plasmic-import: g5tc5CVcyBLV/css
 
 createPlasmicElementProxy;
@@ -128,9 +129,12 @@ function PlasmicFooter__RenderFunc(props: {
   };
 
   const __nextRouter = useNextRouter();
+
   const $ctx = useDataEnv?.() || {};
   const refsRef = React.useRef({});
   const $refs = refsRef.current;
+
+  const styleTokensClassNames = _useStyleTokens();
 
   return (
     <div
@@ -139,43 +143,32 @@ function PlasmicFooter__RenderFunc(props: {
       data-plasmic-root={true}
       data-plasmic-for-node={forNode}
       className={classNames(
-        projectcss.all,
-        projectcss.root_reset,
-        projectcss.plasmic_default_styles,
-        projectcss.plasmic_mixins,
-        projectcss.plasmic_tokens,
-        plasmic_antd_5_hostless_css.plasmic_tokens,
+        "all",
+        "root_reset_9XM4zeTVVyXosWSTzSvkg2",
+        "plasmic_default_styles",
+        "plasmic_mixins",
+        styleTokensClassNames,
         sty.root
       )}
     >
       <div
         data-plasmic-name={"columns"}
         data-plasmic-override={overrides.columns}
-        className={classNames(projectcss.all, sty.columns)}
+        className={classNames("all", sty.columns)}
       >
         <div
           data-plasmic-name={"copyright"}
           data-plasmic-override={overrides.copyright}
-          className={classNames(projectcss.all, sty.copyright)}
+          className={classNames("all", sty.copyright)}
         >
           <div
             data-plasmic-name={"about"}
             data-plasmic-override={overrides.about}
-            className={classNames(
-              projectcss.all,
-              projectcss.__wab_text,
-              sty.about
-            )}
+            className={classNames("all", "__wab_text", sty.about)}
           >
             {"ABOUT"}
           </div>
-          <div
-            className={classNames(
-              projectcss.all,
-              projectcss.__wab_text,
-              sty.text__vytO6
-            )}
-          >
+          <div className={classNames("all", "__wab_text", sty.text__vytO6)}>
             {
               "\u00a9 2024 Elegant Ink by MB.\nABN 76 830 713 314. \nAll rights Reserved. "
             }
@@ -184,101 +177,71 @@ function PlasmicFooter__RenderFunc(props: {
         <div
           data-plasmic-name={"links"}
           data-plasmic-override={overrides.links}
-          className={classNames(projectcss.all, sty.links)}
+          className={classNames("all", sty.links)}
         >
           <div
             data-plasmic-name={"links2"}
             data-plasmic-override={overrides.links2}
-            className={classNames(
-              projectcss.all,
-              projectcss.__wab_text,
-              sty.links2
-            )}
+            className={classNames("all", "__wab_text", sty.links2)}
           >
             {"LINKS"}
           </div>
-          <Stack__
-            as={PlasmicLink__}
+          <PlasmicLink__
             data-plasmic-name={"services"}
             data-plasmic-override={overrides.services}
-            hasGap={true}
-            className={classNames(projectcss.all, projectcss.a, sty.services)}
+            className={classNames("all", "a", "a__9XM4z", sty.services)}
             component={Link}
             href={`/services`}
+            legacyBehavior={false}
             platform={"nextjs"}
           >
-            <div
-              className={classNames(
-                projectcss.all,
-                projectcss.__wab_text,
-                sty.text__lWJff
-              )}
-            >
+            <div className={classNames("all", "__wab_text", sty.text__lWJff)}>
               {"Services"}
             </div>
-          </Stack__>
-          <Stack__
-            as={PlasmicLink__}
+          </PlasmicLink__>
+          <PlasmicLink__
             data-plasmic-name={"aboutUs"}
             data-plasmic-override={overrides.aboutUs}
-            hasGap={true}
-            className={classNames(projectcss.all, projectcss.a, sty.aboutUs)}
+            className={classNames("all", "a", "a__9XM4z", sty.aboutUs)}
             component={Link}
             href={`/about-us`}
+            legacyBehavior={false}
             platform={"nextjs"}
           >
-            <div
-              className={classNames(
-                projectcss.all,
-                projectcss.__wab_text,
-                sty.text__yFGF
-              )}
-            >
+            <div className={classNames("all", "__wab_text", sty.text__yFGF)}>
               {"About Us"}
             </div>
-          </Stack__>
-          <Stack__
-            as={PlasmicLink__}
+          </PlasmicLink__>
+          <PlasmicLink__
             data-plasmic-name={"gallery"}
             data-plasmic-override={overrides.gallery}
-            hasGap={true}
-            className={classNames(projectcss.all, projectcss.a, sty.gallery)}
+            className={classNames("all", "a", "a__9XM4z", sty.gallery)}
             component={Link}
             href={`/gallery`}
+            legacyBehavior={false}
             platform={"nextjs"}
           >
-            <div
-              className={classNames(
-                projectcss.all,
-                projectcss.__wab_text,
-                sty.text__d2EY1
-              )}
-            >
+            <div className={classNames("all", "__wab_text", sty.text__d2EY1)}>
               {"Gallery"}
             </div>
-          </Stack__>
-          <Stack__
-            as={PlasmicLink__}
+          </PlasmicLink__>
+          <PlasmicLink__
             data-plasmic-name={"contact2"}
             data-plasmic-override={overrides.contact2}
-            hasGap={true}
-            className={classNames(projectcss.all, projectcss.a, sty.contact2)}
+            className={classNames("all", "a", "a__9XM4z", sty.contact2)}
             component={Link}
             href={`/contact`}
+            legacyBehavior={false}
             platform={"nextjs"}
           >
             <div
               data-plasmic-name={"contact"}
               data-plasmic-override={overrides.contact}
-              className={classNames(
-                projectcss.all,
-                projectcss.__wab_text,
-                sty.contact
-              )}
+              className={classNames("all", "__wab_text", sty.contact)}
             >
               {"Contact Us"}
             </div>
-          </Stack__>
+          </PlasmicLink__>
         </div>
       </div>
     </div>
@@ -357,7 +320,9 @@ type NodeComponentProps<T extends NodeNameType> =
     variants?: PlasmicFooter__VariantsArgs;
     args?: PlasmicFooter__ArgsType;
     overrides?: NodeOverridesType<T>;
-  } & Omit<PlasmicFooter__VariantsArgs, ReservedPropsType> & // Specify variants directly as props
+  } &
+    // Specify variants directly as props
+    Omit<PlasmicFooter__VariantsArgs, ReservedPropsType> &
     // Specify args directly as props
     Omit<PlasmicFooter__ArgsType, ReservedPropsType> &
     // Specify overrides for each element directly as props

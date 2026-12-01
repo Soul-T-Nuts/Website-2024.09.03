@@ -1,6 +1,6 @@
-// @ts-nocheck
 /* eslint-disable */
 /* tslint:disable */
+// @ts-nocheck
 /* prettier-ignore-start */
 
 /** @jsxRuntime classic */
@@ -64,14 +64,60 @@ import Header from "../../Header"; // plasmic-import: bBEpEb60SKxb/component
 import { Embed } from "@plasmicpkgs/plasmic-basic-components";
 import FollowUs from "../../FollowUs"; // plasmic-import: ewnk8ZUxnW_n/component
 import Footer from "../../Footer"; // plasmic-import: g5tc5CVcyBLV/component
-
-import { useScreenVariants as useScreenVariantsczuL3NBhJd9 } from "./PlasmicGlobalVariant__Screen"; // plasmic-import: CzuL3-nBhJd9/globalVariant
+import { _useGlobalVariants } from "../elegant_ink_website_3_9_24/plasmic"; // plasmic-import: 9XM4zeTVVyXosWSTzSvkg2/projectModule
+import { _useStyleTokens } from "../elegant_ink_website_3_9_24/PlasmicStyleTokensProvider"; // plasmic-import: 9XM4zeTVVyXosWSTzSvkg2/styleTokensProvider
 
 import "@plasmicapp/react-web/lib/plasmic.css";
 
-import plasmic_antd_5_hostless_css from "../antd_5_hostless/plasmic.module.css"; // plasmic-import: ohDidvG9XsCeFumugENU3J/projectcss
-import projectcss from "./plasmic.module.css"; // plasmic-import: 9XM4zeTVVyXosWSTzSvkg2/projectcss
 import sty from "./PlasmicContactUs.module.css"; // plasmic-import: eijKd-XB1Gi1/css
+
+const emptyProxy: any = new Proxy(() => "", {
+  get(_, prop) {
+    return prop === Symbol.toPrimitive ? () => "" : emptyProxy;
+  }
+});
+
+function wrapQueriesWithLoadingProxy($q: any): any {
+  return new Proxy($q, {
+    get(target, queryName) {
+      const query = target[queryName];
+      return !query || query.isLoading || !query.data ? emptyProxy : query;
+    }
+  });
+}
+
+export type PageCtx = {
+  pageRoute: string;
+  pagePath: string;
+  params: Record<string, string | string[] | undefined>;
+  query: Record<string, string | string[] | undefined>;
+};
+
+export function generateDynamicMetadata($q: any, $ctx: PageCtx) {
+  return {
+    title: "Elegant Ink - Contact Us",
+    description:
+      "At Elegant Ink, we are dedicated to providing high-quality permanent makeup services that enhance your natural beauty and boost your confidence.",
+    openGraph: {
+      title: "Elegant Ink - Contact Us",
+      description:
+        "At Elegant Ink, we are dedicated to providing high-quality permanent makeup services that enhance your natural beauty and boost your confidence.",
+      images: [
+        "https://site-assets.plasmic.app/f5460de3c47373fc7c1b77c39e4e4905.png"
+      ]
+    },
+    twitter: {
+      card: "summary_large_image" as const,
+      title: "Elegant Ink - Contact Us",
+      description:
+        "At Elegant Ink, we are dedicated to providing high-quality permanent makeup services that enhance your natural beauty and boost your confidence.",
+      images: [
+        "https://site-assets.plasmic.app/f5460de3c47373fc7c1b77c39e4e4905.png"
+      ]
+    },
+    alternates: { canonical: "https://elegantink.au/" }
+  };
+}
 
 createPlasmicElementProxy;
 
@@ -130,6 +176,7 @@ function PlasmicContactUs__RenderFunc(props: {
   };
 
   const __nextRouter = useNextRouter();
+
   const $ctx = useDataEnv?.() || {};
   const refsRef = React.useRef({});
   const $refs = refsRef.current;
@@ -140,63 +187,66 @@ function PlasmicContactUs__RenderFunc(props: {
         path: "floatingMenu.plasmicAntd5SingleCollapseOpen",
         type: "private",
         variableType: "boolean",
-        initFunc: ({ $props, $state, $queries, $ctx }) => undefined
+        initFunc: ({ $props, $state, $queries, $q, $ctx }) => undefined
       }
     ],
     [$props, $ctx, $refs]
   );
+
+  const globalVariants = _useGlobalVariants();
+
   const $state = useDollarState(stateSpecs, {
     $props,
     $ctx,
     $queries: {},
+    $q: {},
     $refs
   });
 
-  const globalVariants = ensureGlobalVariants({
-    screen: useScreenVariantsczuL3NBhJd9()
-  });
+  const pageMetadata = generateDynamicMetadata(
+    wrapQueriesWithLoadingProxy({}),
+    $ctx as PageCtx
+  );
+
+  const styleTokensClassNames = _useStyleTokens();
 
   return (
     <React.Fragment>
       <Head>
         <meta name="twitter:card" content="summary_large_image" />
-        <title key="title">{PlasmicContactUs.pageMetadata.title}</title>
-        <meta
-          key="og:title"
-          property="og:title"
-          content={PlasmicContactUs.pageMetadata.title}
-        />
+        <title key="title">{pageMetadata.title}</title>
+        <meta key="og:title" property="og:title" content={pageMetadata.title} />
         <meta
           key="twitter:title"
-          name="twitter:title"
-          content={PlasmicContactUs.pageMetadata.title}
+          property="twitter:title"
+          content={pageMetadata.title}
         />
         <meta
           key="description"
-          name="description"
-          content={PlasmicContactUs.pageMetadata.description}
+          property="description"
+          content={pageMetadata.description}
         />
         <meta
           key="og:description"
           property="og:description"
-          content={PlasmicContactUs.pageMetadata.description}
+          content={pageMetadata.description}
         />
         <meta
           key="twitter:description"
-          name="twitter:description"
-          content={PlasmicContactUs.pageMetadata.description}
+          property="twitter:description"
+          content={pageMetadata.description}
         />
         <meta
           key="og:image"
           property="og:image"
-          content={PlasmicContactUs.pageMetadata.ogImageSrc}
+          content={pageMetadata.ogImageSrc}
         />
         <meta
           key="twitter:image"
-          name="twitter:image"
-          content={PlasmicContactUs.pageMetadata.ogImageSrc}
+          property="twitter:image"
+          content={pageMetadata.ogImageSrc}
         />
-        <link rel="canonical" href={PlasmicContactUs.pageMetadata.canonical} />
+        <link rel="canonical" href={pageMetadata.alternates?.canonical} />
       </Head>
 
       <style>{`
@@ -205,19 +255,18 @@ function PlasmicContactUs__RenderFunc(props: {
         }
       `}</style>
 
-      <div className={projectcss.plasmic_page_wrapper}>
+      <div className={"plasmic_page_wrapper"}>
         <div
           data-plasmic-name={"contact"}
           data-plasmic-override={overrides.contact}
           data-plasmic-root={true}
           data-plasmic-for-node={forNode}
           className={classNames(
-            projectcss.all,
-            projectcss.root_reset,
-            projectcss.plasmic_default_styles,
-            projectcss.plasmic_mixins,
-            projectcss.plasmic_tokens,
-            plasmic_antd_5_hostless_css.plasmic_tokens,
+            "all",
+            "root_reset_9XM4zeTVVyXosWSTzSvkg2",
+            "plasmic_default_styles",
+            "plasmic_mixins",
+            styleTokensClassNames,
             sty.contact
           )}
         >
@@ -252,21 +301,24 @@ function PlasmicContactUs__RenderFunc(props: {
           <section
             data-plasmic-name={"hero"}
             data-plasmic-override={overrides.hero}
-            className={classNames(projectcss.all, sty.hero)}
+            className={classNames("all", sty.hero)}
           >
-            <div className={classNames(projectcss.all, sty.freeBox__a7Bac)}>
-              <div className={classNames(projectcss.all, sty.freeBox__dAepf)}>
+            <div className={classNames("all", sty.freeBox__a7Bac)}>
+              <div className={classNames("all", sty.freeBox__dAepf)}>
                 <h1
                   className={classNames(
-                    projectcss.all,
-                    projectcss.h1,
-                    projectcss.__wab_text,
+                    "all",
+                    "h1",
+                    "h1__9XM4z",
+                    "__wab_text",
                     sty.h1__bUkuR
                   )}
                 >
                   <React.Fragment>
                     <span
-                      className={"plasmic_default__all plasmic_default__span"}
+                      className={
+                        "plasmic_default__all plasmic_default__span plasmic_default__span__9XM4z"
+                      }
                       style={{ color: "#F2F2F2" }}
                     >
                       {"Contact us"}
@@ -274,27 +326,30 @@ function PlasmicContactUs__RenderFunc(props: {
                   </React.Fragment>
                 </h1>
               </div>
-              <div className={classNames(projectcss.all, sty.freeBox__frlwf)} />
+              <div className={classNames("all", sty.freeBox__frlwf)} />
             </div>
           </section>
           <section
             data-plasmic-name={"mobileHero"}
             data-plasmic-override={overrides.mobileHero}
-            className={classNames(projectcss.all, sty.mobileHero)}
+            className={classNames("all", sty.mobileHero)}
           >
-            <div className={classNames(projectcss.all, sty.freeBox__fFjiJ)}>
-              <div className={classNames(projectcss.all, sty.freeBox___2P1Gm)}>
+            <div className={classNames("all", sty.freeBox__fFjiJ)}>
+              <div className={classNames("all", sty.freeBox___2P1Gm)}>
                 <h1
                   className={classNames(
-                    projectcss.all,
-                    projectcss.h1,
-                    projectcss.__wab_text,
+                    "all",
+                    "h1",
+                    "h1__9XM4z",
+                    "__wab_text",
                     sty.h1__guTjM
                   )}
                 >
                   <React.Fragment>
                     <span
-                      className={"plasmic_default__all plasmic_default__span"}
+                      className={
+                        "plasmic_default__all plasmic_default__span plasmic_default__span__9XM4z"
+                      }
                       style={{ color: "#F2F2F2" }}
                     >
                       {"Contact Us"}
@@ -304,73 +359,61 @@ function PlasmicContactUs__RenderFunc(props: {
               </div>
             </div>
           </section>
-          <section className={classNames(projectcss.all, sty.section__dYuR)}>
-            <div className={classNames(projectcss.all, sty.columns___78Z6E)}>
-              <div className={classNames(projectcss.all, sty.column__mvEyr)}>
+          <section className={classNames("all", sty.section__dYuR)}>
+            <div className={classNames("all", sty.columns___78Z6E)}>
+              <div className={classNames("all", sty.column__mvEyr)}>
                 <div
-                  className={classNames(
-                    projectcss.all,
-                    projectcss.__wab_text,
-                    sty.text__vfuP3
-                  )}
+                  className={classNames("all", "__wab_text", sty.text__vfuP3)}
                 >
                   {"Email"}
                 </div>
                 <PlasmicLink__
                   className={classNames(
-                    projectcss.all,
-                    projectcss.a,
-                    projectcss.__wab_text,
+                    "all",
+                    "a",
+                    "a__9XM4z",
+                    "__wab_text",
                     sty.link__yRCk0
                   )}
                   component={Link}
                   href={"mailto:elegant-ink@outlook.com"}
+                  legacyBehavior={false}
                   platform={"nextjs"}
                 >
                   {"elegant-ink@outlook.com"}
                 </PlasmicLink__>
                 <div
-                  className={classNames(
-                    projectcss.all,
-                    projectcss.__wab_text,
-                    sty.text__xGdI1
-                  )}
+                  className={classNames("all", "__wab_text", sty.text__xGdI1)}
                 >
                   {"Phone"}
                 </div>
                 <PlasmicLink__
                   className={classNames(
-                    projectcss.all,
-                    projectcss.a,
-                    projectcss.__wab_text,
+                    "all",
+                    "a",
+                    "a__9XM4z",
+                    "__wab_text",
                     sty.link__wl2Dl
                   )}
                   component={Link}
                   href={"tel:0401639382"}
+                  legacyBehavior={false}
                   platform={"nextjs"}
                 >
                   {"0401 639 382"}
                 </PlasmicLink__>
                 <div
-                  className={classNames(
-                    projectcss.all,
-                    projectcss.__wab_text,
-                    sty.text__mtoY
-                  )}
+                  className={classNames("all", "__wab_text", sty.text__mtoY)}
                 >
                   {"Address"}
                 </div>
                 <div
-                  className={classNames(
-                    projectcss.all,
-                    projectcss.__wab_text,
-                    sty.text__yFSs
-                  )}
+                  className={classNames("all", "__wab_text", sty.text__yFSs)}
                 >
                   {"83 Anderson Ave,\nMount Pritchard NSW 2170"}
                 </div>
               </div>
-              <div className={classNames(projectcss.all, sty.column___2E5Zb)}>
+              <div className={classNames("all", sty.column___2E5Zb)}>
                 <Embed
                   className={classNames("__wab_instance", sty.embedHtml__sLBf)}
                   code={
@@ -383,73 +426,65 @@ function PlasmicContactUs__RenderFunc(props: {
           {(
             hasVariant(globalVariants, "screen", "mobileOnly") ? true : false
           ) ? (
-            <section className={classNames(projectcss.all, sty.section__hx0Fh)}>
-              <div className={classNames(projectcss.all, sty.columns__jIzP1)}>
-                <div className={classNames(projectcss.all, sty.column__qrGUx)}>
+            <section className={classNames("all", sty.section__hx0Fh)}>
+              <div className={classNames("all", sty.columns__jIzP1)}>
+                <div className={classNames("all", sty.column__qrGUx)}>
                   <div
-                    className={classNames(
-                      projectcss.all,
-                      projectcss.__wab_text,
-                      sty.text___5PFi
-                    )}
+                    className={classNames("all", "__wab_text", sty.text___5PFi)}
                   >
                     {"Email"}
                   </div>
                   <PlasmicLink__
                     className={classNames(
-                      projectcss.all,
-                      projectcss.a,
-                      projectcss.__wab_text,
+                      "all",
+                      "a",
+                      "a__9XM4z",
+                      "__wab_text",
                       sty.link__qhHf2
                     )}
                     component={Link}
                     href={"mailto:elegant-ink@outlook.com"}
+                    legacyBehavior={false}
                     platform={"nextjs"}
                   >
                     {"elegant-ink@outlook.com"}
                   </PlasmicLink__>
                   <div
-                    className={classNames(
-                      projectcss.all,
-                      projectcss.__wab_text,
-                      sty.text___1HBZ
-                    )}
+                    className={classNames("all", "__wab_text", sty.text___1HBZ)}
                   >
                     {"Phone"}
                   </div>
                   <PlasmicLink__
                     className={classNames(
-                      projectcss.all,
-                      projectcss.a,
-                      projectcss.__wab_text,
+                      "all",
+                      "a",
+                      "a__9XM4z",
+                      "__wab_text",
                       sty.link__cut8R
                     )}
                     component={Link}
                     href={"tel:0401639382"}
+                    legacyBehavior={false}
                     platform={"nextjs"}
                   >
                     {"0401 639 382"}
                   </PlasmicLink__>
                   <div
-                    className={classNames(
-                      projectcss.all,
-                      projectcss.__wab_text,
-                      sty.text__dgNds
-                    )}
+                    className={classNames("all", "__wab_text", sty.text__dgNds)}
                   >
                     {"Address"}
                   </div>
                   <div
                     className={classNames(
-                      projectcss.all,
-                      projectcss.__wab_text,
+                      "all",
+                      "__wab_text",
                       sty.text___2K6Aw
                     )}
                   >
                     {"83 Anderson Ave,\nMount Pritchard NSW 2170"}
                   </div>
                 </div>
-                <div className={classNames(projectcss.all, sty.column__kKcCc)}>
+                <div className={classNames("all", sty.column__kKcCc)}>
                   <Embed
                     className={classNames(
                       "__wab_instance",
@@ -463,8 +498,8 @@ function PlasmicContactUs__RenderFunc(props: {
               </div>
             </section>
           ) : null}
-          <section className={classNames(projectcss.all, sty.section__wzEpt)}>
-            <div className={classNames(projectcss.all, sty.freeBox__nGkm2)}>
+          <section className={classNames("all", sty.section__wzEpt)}>
+            <div className={classNames("all", sty.freeBox__nGkm2)}>
               <Embed
                 className={classNames("__wab_instance", sty.embedHtml__yk1Ty)}
                 code={
@@ -476,8 +511,8 @@ function PlasmicContactUs__RenderFunc(props: {
           {(
             hasVariant(globalVariants, "screen", "mobileOnly") ? true : false
           ) ? (
-            <section className={classNames(projectcss.all, sty.section__hUjk1)}>
-              <div className={classNames(projectcss.all, sty.freeBox__ti5Av)}>
+            <section className={classNames("all", sty.section__hUjk1)}>
+              <div className={classNames("all", sty.freeBox__ti5Av)}>
                 <Embed
                   className={classNames("__wab_instance", sty.embedHtml__ssf5A)}
                   code={
@@ -545,7 +580,9 @@ type NodeComponentProps<T extends NodeNameType> =
     variants?: PlasmicContactUs__VariantsArgs;
     args?: PlasmicContactUs__ArgsType;
     overrides?: NodeOverridesType<T>;
-  } & Omit<PlasmicContactUs__VariantsArgs, ReservedPropsType> & // Specify variants directly as props
+  } &
+    // Specify variants directly as props
+    Omit<PlasmicContactUs__VariantsArgs, ReservedPropsType> &
     // Specify args directly as props
     Omit<PlasmicContactUs__ArgsType, ReservedPropsType> &
     // Specify overrides for each element directly as props
@@ -605,15 +642,12 @@ export const PlasmicContactUs = Object.assign(
     internalVariantProps: PlasmicContactUs__VariantProps,
     internalArgProps: PlasmicContactUs__ArgProps,
 
-    // Page metadata
-    pageMetadata: {
-      title: "Elegant Ink - Contact Us",
-      description:
-        "At Elegant Ink, we are dedicated to providing high-quality permanent makeup services that enhance your natural beauty and boost your confidence.",
-      ogImageSrc:
-        "https://site-assets.plasmic.app/f5460de3c47373fc7c1b77c39e4e4905.png",
-      canonical: "https://elegantink.au/"
-    }
+    pageMetadata: generateDynamicMetadata(wrapQueriesWithLoadingProxy({}), {
+      pageRoute: "/contact",
+      pagePath: "/contact",
+      params: {},
+      query: {}
+    })
   }
 );
 

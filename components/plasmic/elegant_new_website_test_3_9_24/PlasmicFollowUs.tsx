@@ -1,6 +1,6 @@
-// @ts-nocheck
 /* eslint-disable */
 /* tslint:disable */
+// @ts-nocheck
 /* prettier-ignore-start */
 
 /** @jsxRuntime classic */
@@ -59,10 +59,11 @@ import {
   useGlobalActions
 } from "@plasmicapp/react-web/lib/host";
 
+import { _useGlobalVariants } from "../elegant_ink_website_3_9_24/plasmic"; // plasmic-import: 9XM4zeTVVyXosWSTzSvkg2/projectModule
+import { _useStyleTokens } from "../elegant_ink_website_3_9_24/PlasmicStyleTokensProvider"; // plasmic-import: 9XM4zeTVVyXosWSTzSvkg2/styleTokensProvider
+
 import "@plasmicapp/react-web/lib/plasmic.css";
 
-import plasmic_antd_5_hostless_css from "../antd_5_hostless/plasmic.module.css"; // plasmic-import: ohDidvG9XsCeFumugENU3J/projectcss
-import projectcss from "./plasmic.module.css"; // plasmic-import: 9XM4zeTVVyXosWSTzSvkg2/projectcss
 import sty from "./PlasmicFollowUs.module.css"; // plasmic-import: ewnk8ZUxnW_n/css
 
 createPlasmicElementProxy;
@@ -122,9 +123,12 @@ function PlasmicFollowUs__RenderFunc(props: {
   };
 
   const __nextRouter = useNextRouter();
+
   const $ctx = useDataEnv?.() || {};
   const refsRef = React.useRef({});
   const $refs = refsRef.current;
+
+  const styleTokensClassNames = _useStyleTokens();
 
   return (
     <div
@@ -133,28 +137,26 @@ function PlasmicFollowUs__RenderFunc(props: {
       data-plasmic-root={true}
       data-plasmic-for-node={forNode}
       className={classNames(
-        projectcss.all,
-        projectcss.root_reset,
-        projectcss.plasmic_default_styles,
-        projectcss.plasmic_mixins,
-        projectcss.plasmic_tokens,
-        plasmic_antd_5_hostless_css.plasmic_tokens,
+        "all",
+        "root_reset_9XM4zeTVVyXosWSTzSvkg2",
+        "plasmic_default_styles",
+        "plasmic_mixins",
+        styleTokensClassNames,
         sty.root
       )}
     >
-      <Stack__
-        as={"div"}
+      <div
         data-plasmic-name={"freeBox"}
         data-plasmic-override={overrides.freeBox}
-        hasGap={true}
-        className={classNames(projectcss.all, sty.freeBox)}
+        className={classNames("all", sty.freeBox)}
       >
         <PlasmicLink__
           data-plasmic-name={"link"}
           data-plasmic-override={overrides.link}
-          className={classNames(projectcss.all, projectcss.a, sty.link)}
+          className={classNames("all", "a", "a__9XM4z", sty.link)}
           component={Link}
           href={"https://www.instagram.com/elegantink.au/"}
+          legacyBehavior={false}
           platform={"nextjs"}
           target={"_blank"}
         >
@@ -181,15 +183,11 @@ function PlasmicFollowUs__RenderFunc(props: {
         <div
           data-plasmic-name={"text"}
           data-plasmic-override={overrides.text}
-          className={classNames(
-            projectcss.all,
-            projectcss.__wab_text,
-            sty.text
-          )}
+          className={classNames("all", "__wab_text", sty.text)}
         >
           {"FOLLOW US ON SOCIALS"}
         </div>
-      </Stack__>
+      </div>
     </div>
   ) as React.ReactElement | null;
 }
@@ -223,7 +221,9 @@ type NodeComponentProps<T extends NodeNameType> =
     variants?: PlasmicFollowUs__VariantsArgs;
     args?: PlasmicFollowUs__ArgsType;
     overrides?: NodeOverridesType<T>;
-  } & Omit<PlasmicFollowUs__VariantsArgs, ReservedPropsType> & // Specify variants directly as props
+  } &
+    // Specify variants directly as props
+    Omit<PlasmicFollowUs__VariantsArgs, ReservedPropsType> &
     // Specify args directly as props
     Omit<PlasmicFollowUs__ArgsType, ReservedPropsType> &
     // Specify overrides for each element directly as props

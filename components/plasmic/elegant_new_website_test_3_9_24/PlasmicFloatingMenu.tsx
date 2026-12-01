@@ -1,6 +1,6 @@
-// @ts-nocheck
 /* eslint-disable */
 /* tslint:disable */
+// @ts-nocheck
 /* prettier-ignore-start */
 
 /** @jsxRuntime classic */
@@ -61,11 +61,11 @@ import {
 
 import { AntdSingleCollapse } from "@plasmicpkgs/antd5/skinny/registerCollapse";
 import { singleCollapseHelpers as AntdSingleCollapse_Helpers } from "@plasmicpkgs/antd5/skinny/registerCollapse";
+import { _useGlobalVariants } from "../elegant_ink_website_3_9_24/plasmic"; // plasmic-import: 9XM4zeTVVyXosWSTzSvkg2/projectModule
+import { _useStyleTokens } from "../elegant_ink_website_3_9_24/PlasmicStyleTokensProvider"; // plasmic-import: 9XM4zeTVVyXosWSTzSvkg2/styleTokensProvider
 
 import "@plasmicapp/react-web/lib/plasmic.css";
 
-import plasmic_antd_5_hostless_css from "../antd_5_hostless/plasmic.module.css"; // plasmic-import: ohDidvG9XsCeFumugENU3J/projectcss
-import projectcss from "./plasmic.module.css"; // plasmic-import: 9XM4zeTVVyXosWSTzSvkg2/projectcss
 import sty from "./PlasmicFloatingMenu.module.css"; // plasmic-import: 4mFHf-oFerNL/css
 
 import MenuBurgerSvgrepoComSvgIcon from "./icons/PlasmicIcon__MenuBurgerSvgrepoComSvg"; // plasmic-import: 6f9EQoGW6q6m/icon
@@ -135,6 +135,7 @@ function PlasmicFloatingMenu__RenderFunc(props: {
   };
 
   const __nextRouter = useNextRouter();
+
   const $ctx = useDataEnv?.() || {};
   const refsRef = React.useRef({});
   const $refs = refsRef.current;
@@ -145,7 +146,7 @@ function PlasmicFloatingMenu__RenderFunc(props: {
         path: "collapse.open",
         type: "readonly",
         variableType: "boolean",
-        initFunc: ({ $props, $state, $queries, $ctx }) => false,
+        initFunc: ({ $props, $state, $queries, $q, $ctx }) => false,
 
         onChangeProp: "onPlasmicAntd5SingleCollapseOpenChange",
 
@@ -154,12 +155,16 @@ function PlasmicFloatingMenu__RenderFunc(props: {
     ],
     [$props, $ctx, $refs]
   );
+
   const $state = useDollarState(stateSpecs, {
     $props,
     $ctx,
     $queries: {},
+    $q: {},
     $refs
   });
+
+  const styleTokensClassNames = _useStyleTokens();
 
   return (
     <div
@@ -168,12 +173,11 @@ function PlasmicFloatingMenu__RenderFunc(props: {
       data-plasmic-root={true}
       data-plasmic-for-node={forNode}
       className={classNames(
-        projectcss.all,
-        projectcss.root_reset,
-        projectcss.plasmic_default_styles,
-        projectcss.plasmic_mixins,
-        projectcss.plasmic_tokens,
-        plasmic_antd_5_hostless_css.plasmic_tokens,
+        "all",
+        "root_reset_9XM4zeTVVyXosWSTzSvkg2",
+        "plasmic_default_styles",
+        "plasmic_mixins",
+        styleTokensClassNames,
         sty.root
       )}
     >
@@ -187,7 +191,7 @@ function PlasmicFloatingMenu__RenderFunc(props: {
             <MenuBurgerSvgrepoComSvgIcon
               data-plasmic-name={"svg"}
               data-plasmic-override={overrides.svg}
-              className={classNames(projectcss.all, sty.svg)}
+              className={classNames("all", sty.svg)}
               role={"img"}
             />
           ),
@@ -205,6 +209,7 @@ function PlasmicFloatingMenu__RenderFunc(props: {
             ).apply(null, eventArgs);
           },
           open: generateStateValueProp($state, ["collapse", "open"]),
+          rotationAngle: 90,
           showArrow: true,
           size: "small"
         };
@@ -229,65 +234,75 @@ function PlasmicFloatingMenu__RenderFunc(props: {
           >
             <PlasmicLink__
               className={classNames(
-                projectcss.all,
-                projectcss.a,
-                projectcss.__wab_text,
+                "all",
+                "a",
+                "a__9XM4z",
+                "__wab_text",
                 sty.link__jHLzo
               )}
               component={Link}
               href={`/`}
+              legacyBehavior={false}
               platform={"nextjs"}
             >
               {"Home"}
             </PlasmicLink__>
             <PlasmicLink__
               className={classNames(
-                projectcss.all,
-                projectcss.a,
-                projectcss.__wab_text,
+                "all",
+                "a",
+                "a__9XM4z",
+                "__wab_text",
                 sty.link__goYhz
               )}
               component={Link}
               href={`/about-us`}
+              legacyBehavior={false}
               platform={"nextjs"}
             >
               {"About"}
             </PlasmicLink__>
             <PlasmicLink__
               className={classNames(
-                projectcss.all,
-                projectcss.a,
-                projectcss.__wab_text,
+                "all",
+                "a",
+                "a__9XM4z",
+                "__wab_text",
                 sty.link__huM8S
               )}
               component={Link}
               href={`/services`}
+              legacyBehavior={false}
               platform={"nextjs"}
             >
               {"Services"}
             </PlasmicLink__>
             <PlasmicLink__
               className={classNames(
-                projectcss.all,
-                projectcss.a,
-                projectcss.__wab_text,
+                "all",
+                "a",
+                "a__9XM4z",
+                "__wab_text",
                 sty.link___91Bmb
               )}
               component={Link}
               href={`/gallery`}
+              legacyBehavior={false}
               platform={"nextjs"}
             >
               {"Gallery"}
             </PlasmicLink__>
             <PlasmicLink__
               className={classNames(
-                projectcss.all,
-                projectcss.a,
-                projectcss.__wab_text,
+                "all",
+                "a",
+                "a__9XM4z",
+                "__wab_text",
                 sty.link__xz76C
               )}
               component={Link}
               href={`/contact`}
+              legacyBehavior={false}
               platform={"nextjs"}
             >
               {"Contact Us"}
@@ -324,7 +339,9 @@ type NodeComponentProps<T extends NodeNameType> =
     variants?: PlasmicFloatingMenu__VariantsArgs;
     args?: PlasmicFloatingMenu__ArgsType;
     overrides?: NodeOverridesType<T>;
-  } & Omit<PlasmicFloatingMenu__VariantsArgs, ReservedPropsType> & // Specify variants directly as props
+  } &
+    // Specify variants directly as props
+    Omit<PlasmicFloatingMenu__VariantsArgs, ReservedPropsType> &
     // Specify args directly as props
     Omit<PlasmicFloatingMenu__ArgsType, ReservedPropsType> &
     // Specify overrides for each element directly as props
