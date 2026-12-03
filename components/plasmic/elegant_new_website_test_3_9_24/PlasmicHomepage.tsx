@@ -100,11 +100,11 @@ export type PageCtx = {
 
 export function generateDynamicMetadata($q: any, $ctx: PageCtx) {
   return {
-    title: "Elegant Ink - Expert Permanent Makeup, Lip & Eyebrow Tattoos",
+    title: "Eyebrow & Lip Tattoo Western Sydney | Elegant Ink",
     description:
       "At Elegant Ink, we are dedicated to providing high-quality permanent makeup services that enhance your natural beauty and boost your confidence.",
     openGraph: {
-      title: "Elegant Ink - Expert Permanent Makeup, Lip & Eyebrow Tattoos",
+      title: "Eyebrow & Lip Tattoo Western Sydney | Elegant Ink",
       description:
         "At Elegant Ink, we are dedicated to providing high-quality permanent makeup services that enhance your natural beauty and boost your confidence.",
       images: [
@@ -113,7 +113,7 @@ export function generateDynamicMetadata($q: any, $ctx: PageCtx) {
     },
     twitter: {
       card: "summary_large_image" as const,
-      title: "Elegant Ink - Expert Permanent Makeup, Lip & Eyebrow Tattoos",
+      title: "Eyebrow & Lip Tattoo Western Sydney | Elegant Ink",
       description:
         "At Elegant Ink, we are dedicated to providing high-quality permanent makeup services that enhance your natural beauty and boost your confidence.",
       images: [
@@ -140,9 +140,12 @@ export type PlasmicHomepage__OverridesType = {
   floatingMenu?: Flex__<typeof FloatingMenu>;
   header?: Flex__<typeof Header>;
   hero?: Flex__<"section">;
-  title?: Flex__<"h1">;
+  h1?: Flex__<"h1">;
+  h2?: Flex__<"h1">;
   bookButton?: Flex__<typeof Button>;
   mobileHero?: Flex__<"section">;
+  h12?: Flex__<"h2">;
+  h22?: Flex__<"h2">;
   bookButton2?: Flex__<typeof Button>;
   photos?: Flex__<"div">;
   text?: Flex__<"div">;
@@ -332,14 +335,14 @@ function PlasmicHomepage__RenderFunc(props: {
             <div className={classNames("all", sty.freeBox___6WbBi)}>
               <div className={classNames("all", sty.freeBox__qzQjM)}>
                 <h1
-                  data-plasmic-name={"title"}
-                  data-plasmic-override={overrides.title}
+                  data-plasmic-name={"h1"}
+                  data-plasmic-override={overrides.h1}
                   className={classNames(
                     "all",
                     "h1",
                     "h1__9XM4z",
                     "__wab_text",
-                    sty.title
+                    sty.h1
                   )}
                 >
                   <React.Fragment>
@@ -349,16 +352,33 @@ function PlasmicHomepage__RenderFunc(props: {
                       }
                       style={{ color: "#F2F2F2" }}
                     >
-                      {"Elegant Ink: "}
+                      {
+                        "Permanent Makeup & Cosmetic Tattooing in Western Sydney"
+                      }
                     </span>
-                    <React.Fragment>{"\n"}</React.Fragment>
+                  </React.Fragment>
+                </h1>
+                <h1
+                  data-plasmic-name={"h2"}
+                  data-plasmic-override={overrides.h2}
+                  className={classNames(
+                    "all",
+                    "h1",
+                    "h1__9XM4z",
+                    "__wab_text",
+                    sty.h2
+                  )}
+                >
+                  <React.Fragment>
                     <span
                       className={
                         "plasmic_default__all plasmic_default__span plasmic_default__span__9XM4z"
                       }
                       style={{ color: "#F2F2F2" }}
                     >
-                      {"Your Expert in Permanent Makeup & Cosmetic Tattoos"}
+                      {
+                        "Elegant Ink provides eyebrow tattooing, nano brows, ombre brows and lip blush from our Mount Pritchard studio."
+                      }
                     </span>
                   </React.Fragment>
                 </h1>
@@ -407,12 +427,14 @@ function PlasmicHomepage__RenderFunc(props: {
             <div className={classNames("all", sty.freeBox__whHuG)}>
               <div className={classNames("all", sty.freeBox__k2O)}>
                 <h2
+                  data-plasmic-name={"h12"}
+                  data-plasmic-override={overrides.h12}
                   className={classNames(
                     "all",
                     "h2",
                     "h2__9XM4z",
                     "__wab_text",
-                    sty.h2__sMGvx
+                    sty.h12
                   )}
                 >
                   <React.Fragment>
@@ -422,16 +444,33 @@ function PlasmicHomepage__RenderFunc(props: {
                       }
                       style={{ color: "#F2F2F2" }}
                     >
-                      {"Elegant Ink: "}
+                      {
+                        "Permanent Makeup & Cosmetic Tattooing in Western Sydney"
+                      }
                     </span>
-                    <React.Fragment>{"\n"}</React.Fragment>
+                  </React.Fragment>
+                </h2>
+                <h2
+                  data-plasmic-name={"h22"}
+                  data-plasmic-override={overrides.h22}
+                  className={classNames(
+                    "all",
+                    "h2",
+                    "h2__9XM4z",
+                    "__wab_text",
+                    sty.h22
+                  )}
+                >
+                  <React.Fragment>
                     <span
                       className={
                         "plasmic_default__all plasmic_default__span plasmic_default__span__9XM4z"
                       }
                       style={{ color: "#F2F2F2" }}
                     >
-                      {"Your Expert in Permanent Makeup & Cosmetic Tattoos\r"}
+                      {
+                        "Elegant Ink provides eyebrow tattooing, nano brows, ombre brows and lip blush from our Mount Pritchard studio."
+                      }
                     </span>
                   </React.Fragment>
                 </h2>
@@ -550,7 +589,7 @@ function PlasmicHomepage__RenderFunc(props: {
                     className={classNames("all", "__wab_text", sty.text__eibvr)}
                   >
                     {
-                      "Our nano-machine hair strokes and ombre shading technique will give you natural-looking, fuller permanent eybrows"
+                      "Our nano-machine hair strokes and ombre shading technique will give you natural-looking, fuller permanent eyebrows"
                     }
                   </div>
                   <ButtonDark
@@ -856,9 +895,12 @@ const PlasmicDescendants = {
     "floatingMenu",
     "header",
     "hero",
-    "title",
+    "h1",
+    "h2",
     "bookButton",
     "mobileHero",
+    "h12",
+    "h22",
     "bookButton2",
     "photos",
     "text",
@@ -874,10 +916,13 @@ const PlasmicDescendants = {
   ],
   floatingMenu: ["floatingMenu"],
   header: ["header"],
-  hero: ["hero", "title", "bookButton"],
-  title: ["title"],
+  hero: ["hero", "h1", "h2", "bookButton"],
+  h1: ["h1"],
+  h2: ["h2"],
   bookButton: ["bookButton"],
-  mobileHero: ["mobileHero", "bookButton2"],
+  mobileHero: ["mobileHero", "h12", "h22", "bookButton2"],
+  h12: ["h12"],
+  h22: ["h22"],
   bookButton2: ["bookButton2"],
   photos: ["photos"],
   text: ["text", "aboutUsButton"],
@@ -899,9 +944,12 @@ type NodeDefaultElementType = {
   floatingMenu: typeof FloatingMenu;
   header: typeof Header;
   hero: "section";
-  title: "h1";
+  h1: "h1";
+  h2: "h1";
   bookButton: typeof Button;
   mobileHero: "section";
+  h12: "h2";
+  h22: "h2";
   bookButton2: typeof Button;
   photos: "div";
   text: "div";
@@ -981,9 +1029,12 @@ export const PlasmicHomepage = Object.assign(
     floatingMenu: makeNodeComponent("floatingMenu"),
     header: makeNodeComponent("header"),
     hero: makeNodeComponent("hero"),
-    title: makeNodeComponent("title"),
+    h1: makeNodeComponent("h1"),
+    h2: makeNodeComponent("h2"),
     bookButton: makeNodeComponent("bookButton"),
     mobileHero: makeNodeComponent("mobileHero"),
+    h12: makeNodeComponent("h12"),
+    h22: makeNodeComponent("h22"),
     bookButton2: makeNodeComponent("bookButton2"),
     photos: makeNodeComponent("photos"),
     text: makeNodeComponent("text"),

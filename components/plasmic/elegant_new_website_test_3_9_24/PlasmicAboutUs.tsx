@@ -406,7 +406,7 @@ function PlasmicAboutUs__RenderFunc(props: {
                     className={classNames("all", "__wab_text", sty.text__qanNp)}
                   >
                     {
-                      "At Elegant Ink, we are dedicated to providing high-quality permanent makeup services that enhance your natural beauty and boost your confidence. Our skilled artists spcialise in creating natural-looking, long-lasting makeup solutions. Experience the convenience and beauty of permanent makeup with Elegant Ink. We strive to exceed your expectations and ensure your complete satisfaction with every visit"
+                      "At Elegant Ink, we are dedicated to providing high-quality permanent makeup services that enhance your natural beauty and boost your confidence. Our skilled artists specialise in creating natural-looking, long-lasting makeup solutions. Experience the convenience and beauty of permanent makeup with Elegant Ink. We strive to exceed your expectations and ensure your complete satisfaction with every visit"
                     }
                   </div>
                 </div>

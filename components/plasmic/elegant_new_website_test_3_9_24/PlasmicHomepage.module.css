@@ -96,11 +96,22 @@
   min-width: 0;
   padding: 8px;
 }
-.title {
+.h1 {
   width: 100%;
   height: auto;
   max-width: 100%;
   font-size: var(--token-vk7OyacY6Wry);
+  text-transform: uppercase;
+  text-align: left;
+  font-weight: 400;
+  min-width: 0;
+  padding: 10px;
+}
+.h2 {
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  font-size: var(--token-R0I0TMYo42Pe);
   text-transform: uppercase;
   text-align: left;
   font-weight: 400;
@@ -188,11 +199,21 @@
   min-width: 0;
   padding: 8px;
 }
-.h2__sMGvx {
+.h12 {
   width: 100%;
   height: auto;
   max-width: 100%;
   font-size: var(--token-BlA-iDkaAWvO);
+  text-transform: uppercase;
+  text-align: left;
+  font-weight: 400;
+  min-width: 0;
+}
+.h22 {
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  font-size: var(--token-o0Nl0Hefncwa);
   text-transform: uppercase;
   text-align: left;
   font-weight: 400;
