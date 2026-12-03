@@ -148,7 +148,7 @@ function PlasmicGTag__RenderFunc(props: {
         data-plasmic-override={overrides.embedHtml}
         className={classNames("__wab_instance", sty.embedHtml)}
         code={
-          "<!-- Google tag (gtag.js) -->\r\n<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-1F85PP6LR6\"></script>\r\n<script>\r\n  window.dataLayer = window.dataLayer || [];\r\n  function gtag(){dataLayer.push(arguments);}\r\n  gtag('js', new Date());\r\n\r\n  gtag('config', 'G-1F85PP6LR6');\r\n</script>"
+          "<!-- Google tag (gtag.js) -->\r\n<script async src=\"https://www.googletagmanager.com/gtm.js?id=GTM-MGX4ZSBF\"></script>\r\n<script>\r\n  window.dataLayer = window.dataLayer || [];\r\n  function gtag(){dataLayer.push(arguments);}\r\n  gtag('js', new Date());\r\n</script>"
         }
       />
     </div>

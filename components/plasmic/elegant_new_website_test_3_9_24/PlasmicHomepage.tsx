@@ -69,6 +69,7 @@ import { sliderHelpers as SliderWrapper_Helpers } from "@plasmicpkgs/react-slick
 import Review from "../../Review"; // plasmic-import: 5Xn_beX2cxMf/component
 import FollowUs from "../../FollowUs"; // plasmic-import: ewnk8ZUxnW_n/component
 import Footer from "../../Footer"; // plasmic-import: g5tc5CVcyBLV/component
+import { Embed } from "@plasmicpkgs/plasmic-basic-components";
 import { _useGlobalVariants } from "../elegant_ink_website_3_9_24/plasmic"; // plasmic-import: 9XM4zeTVVyXosWSTzSvkg2/projectModule
 import { _useStyleTokens } from "../elegant_ink_website_3_9_24/PlasmicStyleTokensProvider"; // plasmic-import: 9XM4zeTVVyXosWSTzSvkg2/styleTokensProvider
 
@@ -158,6 +159,7 @@ export type PlasmicHomepage__OverridesType = {
   followUs?: Flex__<typeof FollowUs>;
   bookButton3?: Flex__<typeof Button>;
   footer?: Flex__<typeof Footer>;
+  embedHtml?: Flex__<typeof Embed>;
 };
 
 export interface DefaultHomepageProps {}
@@ -502,11 +504,12 @@ function PlasmicHomepage__RenderFunc(props: {
                         sty.text__l5BlO
                       )}
                     >
-                      {"Schedule your consultation now"}
+                      {"Book now"}
                     </div>
                   </Button>
                 </PlasmicLink__>
               </div>
+              <div className={classNames("all", sty.freeBox__oChR)} />
             </div>
           </section>
           <section className={classNames("all", sty.section___5RBp7)}>
@@ -883,6 +886,13 @@ function PlasmicHomepage__RenderFunc(props: {
             data-plasmic-override={overrides.footer}
             className={classNames("__wab_instance", sty.footer)}
           />
+
+          <Embed
+            data-plasmic-name={"embedHtml"}
+            data-plasmic-override={overrides.embedHtml}
+            className={classNames("__wab_instance", sty.embedHtml)}
+            code={"<div>Paste your embed code via the right sidebar</div>"}
+          />
         </div>
       </div>
     </React.Fragment>
@@ -912,7 +922,8 @@ const PlasmicDescendants = {
     "sliderCarousel",
     "followUs",
     "bookButton3",
-    "footer"
+    "footer",
+    "embedHtml"
   ],
   floatingMenu: ["floatingMenu"],
   header: ["header"],
@@ -934,7 +945,8 @@ const PlasmicDescendants = {
   sliderCarousel: ["sliderCarousel"],
   followUs: ["followUs"],
   bookButton3: ["bookButton3"],
-  footer: ["footer"]
+  footer: ["footer"],
+  embedHtml: ["embedHtml"]
 } as const;
 type NodeNameType = keyof typeof PlasmicDescendants;
 type DescendantsType<T extends NodeNameType> =
@@ -962,6 +974,7 @@ type NodeDefaultElementType = {
   followUs: typeof FollowUs;
   bookButton3: typeof Button;
   footer: typeof Footer;
+  embedHtml: typeof Embed;
 };
 
 type ReservedPropsType = "variants" | "args" | "overrides";
@@ -1047,6 +1060,7 @@ export const PlasmicHomepage = Object.assign(
     followUs: makeNodeComponent("followUs"),
     bookButton3: makeNodeComponent("bookButton3"),
     footer: makeNodeComponent("footer"),
+    embedHtml: makeNodeComponent("embedHtml"),
 
     // Metadata about props expected for PlasmicHomepage
     internalVariantProps: PlasmicHomepage__VariantProps,
