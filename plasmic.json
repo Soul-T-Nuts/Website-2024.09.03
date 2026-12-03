@@ -1072,6 +1072,19 @@
           "scheme": "blackbox",
           "componentType": "page",
           "path": "/lip-blush-western-sydney"
+        },
+        {
+          "id": "qXVAvP0_zAa6",
+          "name": "OrganizationSchema",
+          "type": "managed",
+          "projectId": "9XM4zeTVVyXosWSTzSvkg2",
+          "renderModuleFilePath": "plasmic/elegant_ink_website_3_9_24/PlasmicOrganizationSchema.tsx",
+          "importSpec": {
+            "modulePath": "OrganizationSchema.tsx"
+          },
+          "cssFilePath": "plasmic/elegant_ink_website_3_9_24/PlasmicOrganizationSchema.module.css",
+          "scheme": "blackbox",
+          "componentType": "component"
         }
       ],
       "icons": [

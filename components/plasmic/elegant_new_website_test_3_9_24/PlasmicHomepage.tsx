@@ -1056,7 +1056,10 @@ export const PlasmicHomepage = Object.assign(
     metadata: {
       lang: "en",
       keywords:
-        "permanent makeup, cosmetic tattooing, lip tattoo, eyebrow tattoo, Sydney, beauty, Elegant Ink"
+        "permanent makeup, cosmetic tattooing, lip tattoo, eyebrow tattoo, Sydney, beauty, Elegant Ink",
+      description:
+        "Enhance your natural beauty with nano, ombre and combination brows, lip blush and cosmetic tattooing at Elegant Ink in Mount Pritchard, Western Sydney.",
+      contentLanguage: "en"
     },
 
     pageMetadata: generateDynamicMetadata(wrapQueriesWithLoadingProxy({}), {

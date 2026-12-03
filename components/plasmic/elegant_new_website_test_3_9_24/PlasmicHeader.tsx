@@ -59,6 +59,7 @@ import {
   useGlobalActions
 } from "@plasmicapp/react-web/lib/host";
 
+import OrganizationSchema from "../../OrganizationSchema"; // plasmic-import: qXVAvP0_zAa6/component
 import GTag from "../../GTag"; // plasmic-import: SOrV5Rhj1cpE/component
 import { _useGlobalVariants } from "../elegant_ink_website_3_9_24/plasmic"; // plasmic-import: 9XM4zeTVVyXosWSTzSvkg2/projectModule
 import { _useStyleTokens } from "../elegant_ink_website_3_9_24/PlasmicStyleTokensProvider"; // plasmic-import: 9XM4zeTVVyXosWSTzSvkg2/styleTokensProvider
@@ -81,6 +82,7 @@ export const PlasmicHeader__ArgProps = new Array<ArgPropType>();
 export type PlasmicHeader__OverridesType = {
   root?: Flex__<"div">;
   nameLogo?: Flex__<"div">;
+  organizationSchema?: Flex__<typeof OrganizationSchema>;
   gTag?: Flex__<typeof GTag>;
   link?: Flex__<"a"> & Partial<LinkProps>;
   img?: Flex__<typeof PlasmicImg__>;
@@ -158,6 +160,12 @@ function PlasmicHeader__RenderFunc(props: {
         data-plasmic-override={overrides.nameLogo}
         className={classNames("all", sty.nameLogo)}
       >
+        <OrganizationSchema
+          data-plasmic-name={"organizationSchema"}
+          data-plasmic-override={overrides.organizationSchema}
+          className={classNames("__wab_instance", sty.organizationSchema)}
+        />
+
         <GTag
           data-plasmic-name={"gTag"}
           data-plasmic-override={overrides.gTag}
@@ -317,6 +325,7 @@ const PlasmicDescendants = {
   root: [
     "root",
     "nameLogo",
+    "organizationSchema",
     "gTag",
     "link",
     "img",
@@ -328,7 +337,8 @@ const PlasmicDescendants = {
     "gallery",
     "contact"
   ],
-  nameLogo: ["nameLogo", "gTag", "link", "img", "name"],
+  nameLogo: ["nameLogo", "organizationSchema", "gTag", "link", "img", "name"],
+  organizationSchema: ["organizationSchema"],
   gTag: ["gTag"],
   link: ["link", "img"],
   img: ["img"],
@@ -346,6 +356,7 @@ type DescendantsType<T extends NodeNameType> =
 type NodeDefaultElementType = {
   root: "div";
   nameLogo: "div";
+  organizationSchema: typeof OrganizationSchema;
   gTag: typeof GTag;
   link: "a";
   img: typeof PlasmicImg__;
@@ -421,6 +432,7 @@ export const PlasmicHeader = Object.assign(
   {
     // Helper components rendering sub-elements
     nameLogo: makeNodeComponent("nameLogo"),
+    organizationSchema: makeNodeComponent("organizationSchema"),
     gTag: makeNodeComponent("gTag"),
     link: makeNodeComponent("link"),
     img: makeNodeComponent("img"),
